@@ -701,9 +701,12 @@ over the bounds in \( \xi \)
 \[
 	\!\left[ -\sqrt{2E / m \omega^{2}},+\sqrt{2E / m \omega^{2}} \right] = \underbrace{\!\left[ -\sqrt{\hbar / m \omega},+\sqrt{\hbar / m \omega} \right]}_{\text{in }x} \rightarrow \underbrace{\!\left[ -1,1 \right]}_{\text{in } \xi}
 \]
-Lastly, since the integrand is even, we can write
+Lastly, since the integrand is even, we can write and compute the probability of finding the particle outside the classically allowed region 
 \[
-	\frac{1}{\sqrt{\pi}}\int^{1}_{-1} e^{-\xi^{2}} \, d \xi = \frac{2}{\sqrt{\pi}}\int^{1}_{0} e^{-\xi^{2}} \, d \xi = \erf  
+	1 - \frac{1}{\sqrt{\pi}}\int^{1}_{-1} e^{-\xi^{2}} \, d \xi = 1 - \frac{2}{\sqrt{\pi}}\int^{1}_{0} e^{-\xi^{2}} \, d \xi = 1 - \erf \!\left( 1 \right) \approx 1 - 0.843 = 0.157
 \]
+
+\newpage
+\section{\textsf{2.4 - The Free Particle}}
 
 \end{document}
