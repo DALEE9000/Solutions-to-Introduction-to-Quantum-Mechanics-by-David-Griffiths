@@ -1406,20 +1406,75 @@ where equality holds only when \( n = 0 \), which is the ground state \( \psi_{0
 	Normalizing, compute
 	\begin{align*}
 		\abs{\Psi \!\left( x,t \right)}^{2} & = \Psi^{*}\Psi \\
-						    & = \frac{1}{25}\!\left[ \!\left( 3 \psi_{0}e^{-i \omega t / 2} + 4 \psi_{1}e^{-3i \omega t / 2} \right)\!\left( 3 \psi_{0}e^{i \omega t / 2} + 4 \psi_{1}e^{3i \omega t / 2} \right) \right] \\ 
+						    & = \frac{1}{25}\!\left[ \!\left( 3 \psi_{0}e^{i \omega t / 2} + 4 \psi_{1}e^{3i \omega t / 2} \right)\!\left( 3 \psi_{0}e^{-i \omega t / 2} + 4 \psi_{1}e^{-3i \omega t / 2} \right) \right] \\ 
 						    & = \frac{1}{25}\!\left[ 9 \psi_{0}^{2} + 16 \psi_{1}^{2} + 12 \psi_{0}\psi_{1}\!\left( e^{i \omega t} + e^{-i \omega t} \right) \right] \\
 						    & = \frac{1}{25}\!\left[ 9 \psi_{0}^{2} + 16 \psi_{1}^{2} + 24 \psi_{0}\psi_{1}\cos\!\left(\omega t\right) \right]
 	\end{align*}
 	That we observe the classical oscillation frequency is a result of having a mixture of adjacent states; in general if we had \( \psi_{n} \) and \( \psi_{n + 1} \), we would compute
-	\[
-		\psi_{n}\psi_{n + 1}\!\left( e^{i \!\left( E_{n} + E_{n + 1} \right) t / \hbar} + e^{-i \!\left( E_{n} + E_{n + 1} \right)t / \hbar} \right) = \psi_{n}\psi_{n + 1}\!\left( e^{2i \!\left( n + 1 \right)\omega t} + e^{-2i \!\left( n + 1 \right)\omega t} \right)
-	\]
+	\begin{align*}
+		\psi_{n}\psi_{n + 1}\!\left( e^{i \!\left( E_{n} - E_{n + 1} \right) t / \hbar} + e^{-i \!\left( E_{n} - E_{n + 1} \right)t / \hbar} \right) & = \psi_{n}\psi_{n + 1}\!\left( e^{i \omega t} + e^{-i \omega t} \right) \\
+																			     & = 2\psi_{n}\psi_{n + 1}\cos\!\left(\omega t\right)
+	\end{align*}
 	if we specified \( \psi_{2} \) in lieu of \( \psi_{1} \), then the cross-terms would lead to
 	\[
 		12 \psi_{0}\psi_{2} \!\left( e^{2i \omega t} + e^{-2i \omega t} \right) = 24 \psi_{0}\psi_{2}\cos\!\left(2 \omega t\right) 
 	\]
 	in which \( \abs{\Psi \!\left( x,t \right)}^{2} \) would oscillate at twice that of the classical frequency.
+	\item Using the definitions
+	\begin{align*}
+		x & = \sqrt{\frac{\hbar}{2m \omega}}\!\left( a_{+} + a_{-} \right) \\
+		p & = i \sqrt{\frac{\hbar m \omega}{2}}\!\left( a_{+} - a_{-} \right)
+	\end{align*}
+	Compute
+	\begin{align*}
+		\braket{x} & = \int \Psi^{*}x \Psi \, dx \\
+		 & = \frac{1}{25}\sqrt{\frac{\hbar}{2m \omega}}\int \!\left( 3 \psi_{0}e^{i \omega t / 2} + 4 \psi_{1}e^{3i \omega t / 2} \right)\!\left( a_{+} + a_{-} \right)\!\left( 3 \psi_{0}e^{-i \omega t / 2} + 4 \psi_{1}e^{-3i \omega t / 2} \right) \, dx \\
+		 & = \frac{12}{25}\sqrt{\frac{\hbar}{2m \omega}}\!\left[ \int \psi_{1}^{2}e^{i \omega t} \, dx + \int \psi_{0}^{2}e^{-i \omega t} \, dx \right] \quad (\text{using ladder operators and orthogonality}) \\
+		 & = \frac{24}{25}\sqrt{\frac{\hbar}{2m \omega}}\cos\!\left(\omega t\right) \\
+		\braket{p} & = \int \Psi^{*}p \Psi \, dx \\
+			   & = \frac{i}{25}\sqrt{\frac{\hbar m \omega}{2}}\int \!\left( 3 \psi_{0}e^{i \omega t / 2} + 4 \psi_{1}e^{3i \omega t / 2} \right)\!\left( a_{+} - a_{-} \right)\!\left( 3 \psi_{0}e^{-i \omega t / 2} + 4 \psi_{1}e^{-3i \omega t / 2} \right) \, dx \\
+			   & = \frac{12i}{25}\sqrt{\frac{\hbar m \omega}{2}}\!\left[ \int \psi_{1}^{2}e^{i \omega t} \, dx - \int \psi_{0}^{2}e^{-i \omega t} \, dx \right] \\
+			   & = -\frac{24}{25}\sqrt{\frac{\hbar m \omega}{2}}\sin\!\left(\omega t\right)
+	\end{align*}
+	Now, Ehrenfest's theorem states
+	\[
+		\frac{d \braket{p}}{d t} = \braket{-\frac{\partial V}{\partial x}} 
+	\]
+	Since \( V = \!\left( 1 / 2 \right)m \omega^{2} x^{2} \), \( \partial V / \partial x = m \omega^{2}x \). Then
+	\begin{align*}
+		\frac{d \braket{p}}{d t} & = -\frac{24}{25}\omega^{3/2}\sqrt{\frac{\hbar m}{2}}\cos\!\left(\omega t\right) \\
+		 & = -\!\left( m \omega^{2} \right)\frac{24}{25}\sqrt{\frac{\hbar}{2m \omega}}\cos\!\left(\omega t\right) \\ 
+		 & = \braket{-\frac{\partial V}{\partial x}}
+	\end{align*}
+	\item Compute the Fourier coefficients as 
+	\begin{align*}
+		c_{0} & = \int \psi_{0}\Psi \!\left( x,0 \right) \, dx \\
+		      & = \frac{1}{5}\!\left[ 3\int \psi_{0}^{2} \, dx + 4 \int \psi_{0}\psi_{1} \, dx \right] \\ 
+		      & = \frac{3}{5} \\
+		c_{1} & = \int \psi_{1}\Psi \!\left( x,0 \right) \, dx \\
+		      & = \frac{1}{5}\!\left[ 3 \int \psi_{0}\psi_{1} \, dx + 4 \int \psi_{1}^{2} \, dx \right] \\
+		      & = \frac{4}{5}
+	\end{align*}
+	Giving us probabilities \( \abs{c_{0}}^{2} = 9 / 25 \) to observe the particle in the ground state \( E_{0} = \hbar \omega / 2 \) and \( \abs{c_{1}}^{2} = 16 / 25 \) at energy \( E_{1} = 3 \hbar \omega / 2 \).
 \end{enumerate}
+
+\vspace{12pt}
+
+% QUESTION 15
+\qs{2.15}{In the ground state of the harmonic oscillator, what is the probability (correct to three significant digits) of finding the particle outside the classically allowed region? \textit{Hint}: Classically, the energy of an oscillator is \( E = \!\left( 1/2 \right)ka^{2} = \!\left( 1/2 \right)m \omega^{2}a^{2} \), where \( a \) is the amplitude. So the ``classically allowed region'' for an oscillator of energy \( E \) extends from \( -\sqrt{2E / m \omega^{2}} \) to \( +\sqrt{2E / m \omega^{2}} \). Look in a math table under ``Normal Distribution'' or ``Error Function'' for the numerical value of the integral.}
+
+Taking the ground state \( \psi_{0} \), corresponding energy \( E_{0} = \hbar \omega / 2 \), and change of variable \( d \xi = \sqrt{m \omega / \hbar}\, dx \), the setup entails evaluating
+\[
+	\int \psi_{0}^{2} \, dx = \frac{1}{\sqrt{\pi}}\int e^{-\xi^{2}} \, d \xi
+\]
+over the bounds in \( \xi \)
+\[
+	\!\left[ -\sqrt{2E / m \omega^{2}},+\sqrt{2E / m \omega^{2}} \right] = \underbrace{\!\left[ -\sqrt{\hbar / m \omega},+\sqrt{\hbar / m \omega} \right]}_{\text{in }x} \rightarrow \underbrace{\!\left[ -1,1 \right]}_{\text{in } \xi}
+\]
+Lastly, since the integrand is even, we can write
+\[
+	\frac{1}{\sqrt{\pi}}\int^{1}_{-1} e^{-\xi^{2}} \, d \xi = \frac{2}{\sqrt{\pi}}\int^{1}_{0} e^{-\xi^{2}} \, d \xi = \erf  
+\]
 
 
 \end{document}
