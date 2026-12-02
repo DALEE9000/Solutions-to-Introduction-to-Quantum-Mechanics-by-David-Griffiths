@@ -710,4 +710,28 @@ Lastly, since the integrand is even, we can write and compute the probability of
 \newpage
 \subsection{\textsf{2.4 - The Free Particle}}
 
+% QUESTION 20
+\qs{2.20}{This problem is designed to guide you through a ``proof'' of Plancherel's theorem, by starting with the theory of ordinary Fourier series on a \textit{finite} interval, and allowing that interval to expand to infinity.
+\begin{enumerate}[label=(\alph*)]
+	\item Dirichlet's theorem says that ``any'' function \( f \!\left( x \right) \) on the interval \( \!\left[ -a,+a \right] \) can be expanded as a Fourier series:
+	\[
+		f \!\left( x \right) = \sum^{\infty}_{n=0} \!\left[ a_{n}\sin\!\left(n \pi x / a\right) + b_{n}\cos\!\left(n \pi x / a\right) \right] 
+	\]
+	Show that this can be written equivalently as 
+	\[
+		f \!\left( x \right) = \sum^{\infty}_{n=-\infty} c_{n}e^{in \pi x / a} 
+	\]
+	What is \( c_{n} \), in terms of \( a_{n} \) and \( b_{n} \)?
+	\item Show (by appropriate modification of Fourier's trick) that
+	\[
+		c_{n} = \frac{1}{2a}\int^{+a}_{-a} f \!\left( x \right)e^{-in \pi x / a} \, dx  
+	\]
+	\item Eliminate \( n \) and \( c_{n} \) in favor of the new variables \( k = \!\left( n \pi / a \right) \) and \( F \!\left( k \right) = \sqrt{2 / \pi}ac_{n} \). Show that (a) and (b) now become
+	\[
+		f \!\left( x \right) = \frac{1}{\sqrt{2 \pi}}\sum^{\infty}_{n=-\infty} F \!\left( k \right)e^{-ikx}\Delta k; \quad F \!\left( k \right) = \frac{1}{\sqrt{2 \pi}}\int^{+a}_{-a} f \!\left( x \right)e^{-ikx} \, dx 
+	\]
+	where \( \Delta k \) is the increment in \( k \) from one \( n \) to the next.
+	\item Take the limit \( a \rightarrow \infty \) to obtain Plancherel's theorem. \textit{Comment}: In view of their quite different origins, it is surprising (and delightful) that the two formulas - one for \( F \!\left( k \right) \) in terms of \( f \!\left( x \right) \), the other for \( f \!\left( x \right) \) in terms of \( F \!\left( k \right) \) -- have such a similar structure in the limit \( a \rightarrow \infty \).
+\end{enumerate}}
+
 \end{document}
