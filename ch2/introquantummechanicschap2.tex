@@ -734,4 +734,77 @@ Lastly, since the integrand is even, we can write and compute the probability of
 	\item Take the limit \( a \rightarrow \infty \) to obtain Plancherel's theorem. \textit{Comment}: In view of their quite different origins, it is surprising (and delightful) that the two formulas - one for \( F \!\left( k \right) \) in terms of \( f \!\left( x \right) \), the other for \( f \!\left( x \right) \) in terms of \( F \!\left( k \right) \) -- have such a similar structure in the limit \( a \rightarrow \infty \).
 \end{enumerate}}
 
+\begin{enumerate}[label=(\alph*)]
+	\item Working backwards, derive
+	\begin{align*}
+		f \!\left( x \right) & = \sum^{\infty}_{n=-\infty} c_{n}e^{in \pi x / a} \\
+		 & = \sum^{\infty}_{n=0} c_{n}e^{in \pi x / a} + \sum^{0}_{n=-\infty} c_{n}e^{in \pi x / a} - c_{0} \\ 
+		 & = \sum^{\infty}_{n=0} c_{n}\!\left[ \cos\!\left(n \pi x / a\right) + i \sin\!\left(n \pi x / a\right) \right] + \sum^{0}_{n=-\infty} c_{n}\!\left[ \cos\!\left(n \pi x / a\right) + i \sin\!\left(n \pi x / a\right) \right] - c_{0} \\
+		 & = \sum^{\infty}_{n=0} c_{n}\!\left[ \cos\!\left(n \pi x / a\right) + i \sin\!\left(n \pi x / a\right) \right] + \sum^{\infty}_{0} c_{-n}\!\left[ \cos\!\left(n \pi x / a\right) - i \sin\!\left(n \pi x / a\right) \right] - c_{0} \\
+		 & = \sum^{\infty}_{n=0} \!\left[ \!\left( c_{n} + c_{-n} \right)\cos\!\left(n \pi x / a\right) + i \!\left( c_{n} - c_{-n} \right)\sin\!\left(n \pi x / a\right) \right] - c_{0} \\
+		 & = \sum^{\infty}_{n=0} \!\left[ a_{n}\sin\!\left(n \pi x / a\right) + b_{n}\cos\!\left(n \pi x / a\right) \right]
+	\end{align*}
+	Apparently, there is a small mess to deal with when \( n = 0 \) with the presence of the \( -c_{0} \) term. Start with \( n \ge 1 \) first. Observe that
+	\[
+		c_{n} + c_{-n} = b_{n}, \quad i \!\left( c_{n} - c_{-n} \right) = a_{n}, \quad n \ge 1 
+	\]
+	can be written in matrix form
+	\[
+		\underbrace{\begin{bmatrix}
+			i & -i \\
+			1 & 1
+	        \end{bmatrix}}_{M}
+		\begin{bmatrix}
+			c_{n} \\
+			c_{-n}
+		\end{bmatrix} =
+		\begin{bmatrix}
+			a_{n} \\
+			b_{n}
+		\end{bmatrix}
+	\]
+	Now, if we take the Hermitian adjoint of the coefficient matrix, \( M^{\dagger} \), we can see
+	\[
+		M^{\dagger}M = 
+		\begin{bmatrix}
+			-i & 1\\
+			i & 1
+		\end{bmatrix}
+		\begin{bmatrix}
+			i & -i \\
+			1 & 1
+		\end{bmatrix} = 
+		\begin{bmatrix}
+			2 & 0\\
+			0 & 2
+		\end{bmatrix}
+	\]
+	which immediately indicates to us that \( M^{-1} = \!\left( 1/2 \right)M^{\dagger} \), solving
+	\[
+		\begin{bmatrix}
+			c_{n} \\
+			c_{-n}
+		\end{bmatrix} =
+		\frac{1}{2}
+		\begin{bmatrix}
+			-i & 1\\
+			i & 1
+		\end{bmatrix}
+		\begin{bmatrix}
+			a_{n} \\
+			b_{n}
+		\end{bmatrix} =
+		\begin{bmatrix}
+			\!\left( b_{n} - i a_{n} \right) / 2 \\
+			\!\left( b_{n} + i a_{n} \right) / 2
+		\end{bmatrix}
+	\]
+	Finally, suppose \( n = 0 \). Then the sine terms drop out entirely, and we are left with 
+	\[
+		\!\left( c_{0} + c_{0} \right) - c_{0} = c_{0} = b_{0}
+	\]
+	By invertibility of \( M \) and \( c_{0} = b_{0} \), the derivation can be done in the converse direction, establishing equivalence in the two expressions.
+	\item 
+\end{enumerate}
+
 \end{document}
