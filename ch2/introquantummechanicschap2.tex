@@ -729,7 +729,7 @@ Lastly, since the integrand is even, we can write and compute the probability of
 	\]
 	\item Eliminate \( n \) and \( c_{n} \) in favor of the new variables \( k = \!\left( n \pi / a \right) \) and \( F \!\left( k \right) = \sqrt{2 / \pi}ac_{n} \). Show that (a) and (b) now become
 	\[
-		f \!\left( x \right) = \frac{1}{\sqrt{2 \pi}}\sum^{\infty}_{n=-\infty} F \!\left( k \right)e^{-ikx}\Delta k; \quad F \!\left( k \right) = \frac{1}{\sqrt{2 \pi}}\int^{+a}_{-a} f \!\left( x \right)e^{-ikx} \, dx 
+		f \!\left( x \right) = \frac{1}{\sqrt{2 \pi}}\sum^{\infty}_{n=-\infty} F \!\left( k \right)e^{ikx}\Delta k; \quad F \!\left( k \right) = \frac{1}{\sqrt{2 \pi}}\int^{+a}_{-a} f \!\left( x \right)e^{-ikx} \, dx 
 	\]
 	where \( \Delta k \) is the increment in \( k \) from one \( n \) to the next.
 	\item Take the limit \( a \rightarrow \infty \) to obtain Plancherel's theorem. \textit{Comment}: In view of their quite different origins, it is surprising (and delightful) that the two formulas - one for \( F \!\left( k \right) \) in terms of \( f \!\left( x \right) \), the other for \( f \!\left( x \right) \) in terms of \( F \!\left( k \right) \) -- have such a similar structure in the limit \( a \rightarrow \infty \).
@@ -805,7 +805,34 @@ Lastly, since the integrand is even, we can write and compute the probability of
 		\!\left( c_{0} + c_{0} \right) - c_{0} = c_{0} = b_{0}
 	\]
 	By invertibility of \( M \) and \( c_{0} = b_{0} \), the derivation can be done in the converse direction, establishing equivalence in the two expressions.
-	\item 
+	\item Using Fourier's trick, multiply the result of part (a) by \( e^{-in \pi x / a} \) and integrate over \( \!\left[ -a,+a \right] \) to derive (assuming the legitimacy of term-by-term integration in the sum)
+	\begin{align*}
+		\int^{+a}_{-a} f \!\left( x \right)e^{-in \pi x / a} \, dx & = \underbrace{c_{n}\int^{+a}_{-a} \, dx}_{m = n} + \underbrace{\sum_{m \neq n} c_{m} \int^{+a}_{-a} e^{i \!\left( m - n \right)\pi x / a} \, dx}_{m \neq n} \\
+									   & = 2ac_{n} + \sum_{m \neq n} c_{m}\!\left[ \frac{a}{i \!\left( m - n \right)\pi}e^{i \!\left( m - n \right)\pi x / a} \right]\bigg|^{+a}_{-a} \\ 
+									   & = 2ac_{n} + \sum_{m \neq n} c_{m}\!\left[ \frac{2a \sin\!\left(\!\left( m - n \right)\pi\right)}{\!\left( m - n \right)\pi} \right] \\
+									   & = 2ac_{n}
+	\end{align*}
+	Leaving us with 
+	\[
+		c_{n} = \frac{1}{2a}\int^{+a}_{-a} f \!\left( x \right)e^{-in \pi x / a} \, dx  
+	\]
+	\item For the result in part (a), substitute and multiply by \( \!\left( 1 / \Delta k \right)\Delta k \), where \( \Delta k = \pi / a \).
+	\[
+		f \!\left( x \right) = \sqrt{\frac{\pi}{2}}\frac{1}{a}\sum^{\infty}_{n=-\infty} F \!\left( k \right)e^{ikx}\!\left( \frac{a}{\pi} \right)\!\left( \frac{\pi}{a} \right) = \frac{1}{\sqrt{2 \pi}}\sum^{\infty}_{n=-\infty} F \!\left( k \right)e^{ikx}\Delta k
+	\]
+	For the result in part (b), multiply through by \( \sqrt{2 / \pi}a \) and make the corresponding substitutions to derive
+	\[
+		F \!\left( k \right) = \sqrt{2 / \pi}ac_{n} = \frac{1}{\sqrt{2 \pi}}\int^{+a}_{-a} f \!\left( x \right)e^{-ikx} \, dx  
+	\]
+	\item Taking the limit as \( a \rightarrow \infty \), observe that \( \Delta k = \pi / a \rightarrow 0 \). Then the sum undergoes some changes simultaneously: \( \Delta k \) decreases, \( F \!\left( k \right) \)'s domain of integration \( \!\left[ -a,+a \right] \) grows, all as an infinite number of \( k \) terms are summed. The sum becomes the integral
+	\[
+		f \!\left( x \right) = \frac{1}{\sqrt{2 \pi}}\int^{\infty}_{-\infty} F \!\left( k \right)e^{ikx} \, dk
+	\]
+	and this represents \( f \!\left( x \right) \) in frequency space \( k \). Correspondingly, we have \( F \!\left( k \right) \) in terms of \( x \)
+	\[
+		F \!\left( k \right) = \frac{1}{\sqrt{2 \pi}}\int^{\infty}_{-\infty} f \!\left( x \right)e^{-ikx} \, dx  
+	\]
+	which is the statement of Plancherel's theorem.
 \end{enumerate}
 
 \end{document}
