@@ -1608,5 +1608,92 @@ Lastly, since the integrand is even, we can write and compute the probability of
 	which is the statement of Plancherel's theorem.
 \end{enumerate}
 
+% QUESTION 22
+\qs{2.22}{\textbf{The gaussian wave packet}. A free particle has the initial wave function
+\[
+	\Psi \!\left( x,0 \right) = Ae^{-ax^{2}} 
+\]
+where \( A \) and \( a \) are constants (\( a \) is real and positive).
+\begin{enumerate}[label=(\alph*)]
+	\item Normalize \( \Psi \!\left( x,0 \right) \).
+	\item Find \( \Psi \!\left( x,t \right) \). \textit{Hint}: Integrals of the form
+	\[
+		\int^{\infty}_{-\infty} e^{-\!\left( ax^{2} + bx \right)} \, dx  
+	\]
+	can be handled by ``completing the square'': Let \( y \equiv \sqrt{a}\!\left[ x + \!\left( b/2a \right) \right] \), and note that \( \!\left( ax^{2} + bx \right) = y^{2} - \!\left( b^{2}/4a \right) \). \textit{Answer}:
+	\[
+		\Psi \!\left( x,t \right) = \!\left( \frac{2a}{\pi}^{1/4} \right)\frac{e^{-ax^{2} / \!\left[ 1 + \!\left( 2i \hbar at / m \right) \right]}}{\sqrt{1 + \!\left( 2i \hbar at / m \right)}} 
+	\]
+	\item Find \( \abs{\Psi \!\left( x,t \right)}^{2} \). Express your answer in terms of the quantity
+	\[
+		w \equiv \sqrt{\frac{a}{1 + \!\left( 2 \hbar at / m \right)^{2}}} 
+	\]
+	Sketch \( \abs{\Psi}^{2} \) (as a function of \( x \)) at \( t = 0 \), and again for some very large \( t \). Qualitatively, what happens to \( \abs{\Psi}^{2} \), as time goes on?
+	\item Find \( \braket{x} \), \( \braket{p} \), \( \braket{x^{2}} \), \( \braket{p^{2}} \), \( \sigma_{x} \), and \( \sigma_{p} \). \textit{Partial answer}: \( \braket{p^{2}} = a \hbar^{2} \), but it may take some algebra to reduce it to this simple form.
+	\item Does the uncertainty principle hold? At what time \( t \) does the system come closest to the uncertainty limit?
+\end{enumerate}}
+
+\begin{enumerate}[label=(\alph*)]
+	\item Compute
+	\[
+		\int^{\infty}_{-\infty} \abs{\Psi \!\left( x,0 \right)}^{2} \, dx = \abs{A}^{2}\int^{\infty}_{-\infty} e^{-2ax^{2}} \, dx = \abs{A}^{2}\sqrt{\frac{\pi}{2a}} = 1 \quad \implies \quad A = \!\left( \frac{2a}{\pi} \right)^{1/4}
+	\]
+	\item Take the Fourier transform of \( \Psi \!\left( x,0 \right) \) to derive the momentum-space wave function first:
+	\[
+		\phi \!\left( k \right) = \frac{1}{\sqrt{2 \pi}}\int^{\infty}_{-\infty} \Psi \!\left( x,0 \right)e^{-ikx} \, dx = \frac{A}{\sqrt{2 \pi}}\int^{\infty}_{-\infty} e^{-\!\left( ax^{2} + ikx \right)} \, dx
+	\]
+	Using the hint with \( b = ik \), and changing the differential to \( dy = \sqrt{a} \, dx \), compute
+	\begin{align*}
+		\frac{A}{\sqrt{2 \pi}}\int^{\infty}_{-\infty} e^{-\!\left( ax^{2} + ikx \right)} \, dx & = \frac{A}{\sqrt{2 \pi a}}\int^{\infty}_{-\infty} e^{-y^{2} + b^{2}/4a} \, dy \\
+		 & = \frac{A}{\sqrt{2a}}e^{b^{2}/4a} \\ 
+		 & = \!\left( \frac{1}{2 \pi a} \right)^{1/4}e^{-k^{2}/4a}
+	\end{align*}
+	Next, using Plancherel's theorem, derive
+	\begin{align*}
+		\Psi \!\left( x,t \right) & = \frac{1}{\sqrt{2 \pi}}\!\left( \frac{1}{2 \pi a} \right)^{1/4}\int^{\infty}_{-\infty} e^{-k^{2}/4a}e^{i \!\left( kx - \hbar k^{2}t / 2m \right)} \, dk \\
+					  & = \frac{1}{\sqrt{2 \pi}}\!\left( \frac{1}{2 \pi a} \right)^{1/4}\int^{\infty}_{-\infty} e^{ikx - k^{2}\!\left( \frac{i \hbar t}{2m} + \frac{1}{4a} \right)} \, dk \\
+					  & = \frac{1}{\sqrt{2 \pi}}\!\left( \frac{1}{2 \pi a} \right)^{1/4}\int^{\infty}_{-\infty} e^{ikx - k^{2}\!\left( \frac{2i \hbar a t + m}{4ma}\right)} \, dk
+	\end{align*}
+	Now, let \( \alpha = \!\left( 2i \hbar at + m \right) / 4ma = \!\left[ 1 + \!\left( 2i \hbar at / m \right) \right] / 4a \) and \( \beta = -ix \). Then apply the hint again and let 
+	\[
+		y = \sqrt{\alpha}\!\left[ k + \!\left( \beta / 2 \alpha \right) \right], \quad dy = \sqrt{\alpha} \, dk
+	\]
+	from which it follows
+	\[
+		e^{-\!\left( \alpha k^{2} + \beta k \right)} = e^{-y^{2} + \!\left( \beta^{2}/4 \alpha \right)} 
+	\]
+	Why could we do this? In particular, does \( \int e^{-\alpha k^{2}} \, dk \) converge or diverge? Since \( \alpha \) has an imaginary component, we need to ascertain that \( \Real \alpha > 0 \) so that the integrand of \( e^{-\alpha k^{2}} \) decays. Indeed, \( \Real \alpha = 1 / 4a > 0 \). We have license to continue with
+	\begin{align*}
+		 & = \frac{1}{\sqrt{2 \pi}}\!\left( \frac{1}{2 \pi a} \right)^{1/4}\frac{1}{\sqrt{\alpha}}\int^{\infty}_{-\infty} e^{-y^{2} + \!\left( \beta^{2} / 4 \alpha \right)} \, dy  \\
+		 & = \frac{1}{\sqrt{2 \pi}}\!\left( \frac{1}{2 \pi a} \right)^{1/4}\cdot 2 \sqrt{\pi} \cdot \sqrt{\frac{a}{1 + \!\left( 2i \hbar at / m \right)}}e^{\beta^{2}/4 \alpha} \\ 
+		 & = \!\left( \frac{2a}{\pi} \right)^{1/4}\frac{e^{\beta^{2}/4 \alpha}}{\sqrt{1 + \!\left( 2i \hbar at / m \right)}} \\
+		 & = \!\left( \frac{2a}{\pi} \right)^{1/4}\frac{\exp\!\left( -ax^{2} /  \!\left[ 1 + \!\left( 2i \hbar a t / m \right) \right] \right)}{\sqrt{1 + \!\left( 2i \hbar at / m \right)}} \\
+	\end{align*}
+	\item First, some cleanup: let \( \theta = 2 \hbar at / m \). Then
+	\[
+		\Psi \!\left( x,t \right) = \!\left( \frac{2a}{\pi} \right)^{1/4}\frac{\exp \!\left( -ax^{2} / \!\left[ 1 + i \theta \right] \right)}{\sqrt{1 + i \theta}}
+	\]
+	The conjugate is
+	\[
+		\Psi \!\left( x,t \right)^{*} = \!\left( \frac{2a}{\pi} \right)^{1/4}\frac{\exp \!\left( -ax^{2} / \!\left[ 1 - i \theta \right] \right)}{\sqrt{1 - i \theta}}
+	\]
+	Then
+	\[
+		\abs{\Psi \!\left( x,t \right)}^{2} = \Psi^{*}\Psi = \sqrt{\frac{2a}{\pi \!\left( 1 + \theta^{2} \right)}}\exp \!\left( -ax^{2}\!\left[ \frac{1}{1 + i \theta} + \frac{1}{1 - i \theta} \right] \right)
+	\]
+	Simplify the bracketed term
+	\[
+		\frac{1}{1 + i \theta} + \frac{1}{1 - i \theta} = \frac{2}{1 + \theta^{2}} 
+	\]
+	and conclude
+	\[
+		\abs{\Psi \!\left( x,t \right)}^{2} = \sqrt{\frac{2a}{\pi \!\left( 1 + \theta^{2} \right)}}e^{-2ax^{2} / \!\left( 1 + \theta^{2} \right)} = \sqrt{\frac{2}{\pi}}we^{-2 \!\left( wx \right)^{2}}
+	\]
+	As a sanity check, compute
+	\[
+		\sqrt{\frac{2}{\pi}}\int^{\infty}_{-\infty} \abs{\Psi \!\left( x,t \right)}^{2} \, dx = \sqrt{\frac{2}{\pi}}\int^{\infty}_{-\infty} we^{-2 \!\left( wx \right)^{2}} \, dx = \sqrt{\frac{2}{\pi}} \cdot w \cdot \sqrt{\frac{\pi}{2}}\frac{1}{w} = 1   
+	\]
+\end{enumerate}
+
 
 \end{document}
