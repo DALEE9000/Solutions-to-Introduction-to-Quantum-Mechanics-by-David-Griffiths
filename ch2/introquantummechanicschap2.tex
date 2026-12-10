@@ -6,7 +6,7 @@
 % Shared preamble. The fallback lets the document build whether the working
 % directory is its own folder or the project root.
 \IfFileExists{headerintroquantummechanics.tex}{\input{headerintroquantummechanics}}{\input{../headerintroquantummechanics}}
-
+\allowdisplaybreaks
 \begin{document}
 \maketitle
 
@@ -918,8 +918,56 @@ where \( A \) and \( a \) are constants (\( a \) is real and positive).
 	\]
 	As a sanity check, compute
 	\[
-		\sqrt{\frac{2}{\pi}}\int^{\infty}_{-\infty} \abs{\Psi \!\left( x,t \right)}^{2} \, dx = \sqrt{\frac{2}{\pi}}\int^{\infty}_{-\infty} we^{-2 \!\left( wx \right)^{2}} \, dx = \sqrt{\frac{2}{\pi}} \cdot w \cdot \sqrt{\frac{\pi}{2}}\frac{1}{w} = 1   
+		\int^{\infty}_{-\infty} \abs{\Psi \!\left( x,t \right)}^{2} \, dx = \sqrt{\frac{2}{\pi}}\int^{\infty}_{-\infty} we^{-2 \!\left( wx \right)^{2}} \, dx = \sqrt{\frac{2}{\pi}} \cdot w \cdot \sqrt{\frac{\pi}{2}}\frac{1}{w} = 1   
 	\]
+	\begin{center}
+	\includegraphics[width=0.85\textwidth]{../chap2/chap2ex2.22c.pdf}
+	\end{center}
+	\item In preparation for the momentum computations, abbreviate the time-dependent wave function as \( \Psi \!\left( x,t \right) = Me^{-\gamma x^{2}} \), where
+	\[
+		M = \!\left( \frac{2a}{\pi} \right)^{1/4}\frac{1}{\sqrt{1 + i \theta}}, \quad \gamma = \frac{a}{1 + i \theta}
+	\]
+	Then their respective conjugates are
+	\[
+		M^{*} = \!\left( \frac{2a}{\pi} \right)^{1/4}\frac{1}{\sqrt{1 - i \theta}}, \quad \gamma^{*} = \frac{a}{1 - i \theta} 
+	\]
+	Combining these, the following results are useful:
+	\begin{align*}
+		\abs{M}^{2} & = M^{*}M = \sqrt{\frac{2a}{\pi \!\left( 1 + i \theta \right)\!\left( 1 - i \theta \right)}} = \sqrt{\frac{2a}{\pi \!\left( 1 + \theta^{2} \right)}} \\
+		\gamma^{*} + \gamma & = \frac{a}{1 - i \theta} + \frac{a}{1 + i \theta} = \frac{2a}{1 + \theta^{2}} \\
+		\frac{\gamma^{*}}{\lambda^{*} + \gamma} & = \!\left( \frac{a}{1 - i \theta} \right)\!\left( \frac{1 + \theta^{2}}{2a} \right) = \frac{\!\left( 1 + i \theta \right)\!\left( 1 - i \theta \right)}{2 \!\left( 1 - i \theta \right)} = \frac{1 + i \theta}{2} = \frac{a}{2 \lambda} \\
+		\abs{M}^{2}\sqrt{\frac{\pi}{\gamma^{*} + \gamma}} & = \sqrt{\frac{2a}{\pi \!\left( 1 + \theta^{2} \right)}\!\left( \frac{\pi \!\left( 1 + \theta^{2} \right)}{2a} \right)} = 1
+	\end{align*}
+	Now we may proceed:
+	\begin{align*}
+		\braket{x} & = \int^{\infty}_{-\infty} x \abs{\Psi \!\left( x,t \right)}^{2} \, dx \\
+		 & = \sqrt{\frac{2}{\pi}}\int^{\infty}_{-\infty} wxe^{-2 \!\left( wx \right)^{2}} \, dx \\ 
+		 & = 0 \\
+		\braket{x^{2}} & = \int^{\infty}_{-\infty} x^{2}\abs{\Psi \!\left( x,t \right)}^{2} \, dx \\
+			       & = \sqrt{\frac{2}{\pi}}\int^{\infty}_{-\infty} wx^{2}e^{-2 \!\left( wx \right)^{2}} \, dx \\
+			       & = \sqrt{\frac{2}{\pi}}w \cdot \frac{1}{4w^{3}}\sqrt{\frac{\pi}{2}} \\
+			       & = \frac{1}{4w^{2}} \\
+		\braket{p} & = \int^{\infty}_{-\infty} \Psi^{*}\!\left( \frac{\hbar}{i}\frac{\partial }{\partial x} \right)\Psi \, dx \\
+			   & = \abs{M}^{2}\int^{\infty}_{-\infty} e^{-\gamma^{*} x^{2}}\!\left( -\frac{2 \hbar}{i}x \gamma e^{-\gamma x^{2}} \right) \, dx \\
+			   & = -\frac{2 \abs{M}^{2}\gamma \hbar}{i}\int^{\infty}_{-\infty} xe^{-\!\left( \gamma^{*} + \gamma \right) x^{2}} \, dx \\
+			   & = 0 \\
+		\braket{p^{2}} & = -\int^{\infty}_{-\infty} \Psi^{*}\!\left( \hbar^{2}\frac{\partial^2 }{\partial x^2} \right) \Psi \, dx \\
+			       & = 2\abs{M}^{2}\gamma \hbar^{2}\int^{\infty}_{-\infty} e^{-\gamma^{*} x^{2}}\!\left( e^{-\gamma x^{2}} - 2 \gamma x^{2}e^{-\gamma x^{2}} \right) \, dx \\
+			       & = 2 \abs{M}^{2}\gamma \hbar^{2}\!\left( \sqrt{\frac{\pi}{\gamma^{*} + \gamma}} - \frac{\gamma}{\!\left( \gamma^{*} + \gamma \right)}\sqrt{\frac{\pi}{\gamma^{*} + \gamma}} \right) \\
+			       & = 2 \abs{M}^{2}\gamma \hbar^{2}\!\left( \frac{\gamma^{*}}{\gamma^{*} + \gamma} \right)\sqrt{\frac{\pi}{\gamma^{*} + \gamma}} \\
+			       & = 2 \gamma \!\left( \frac{a}{2 \gamma} \right)\hbar^{2} \\
+			       & = a \hbar^{2}
+	\end{align*}
+	\item Compute
+	\begin{align*}
+		\sigma_{x} & = \sqrt{\braket{x^{2}} - \braket{x}^{2}} = \frac{1}{\sqrt{4w^{2}}} = \frac{1}{2w} \\
+		\sigma_{p} & = \sqrt{\braket{p^{2}} - \braket{p}^{2}} = \sqrt{a \hbar^{2}} = \sqrt{a}\hbar
+	\end{align*}
+	In terms of \( t \) and comparing to the uncertainty principle bound:
+	\[
+		\sigma_{x}\sigma_{p} = \frac{\sqrt{a}}{w}\frac{\hbar}{2} = \sqrt{1 + \!\left( 2 \hbar at / m \right)^{2}}\frac{\hbar}{2} \ge \frac{\hbar}{2}
+	\]
+	The system is closest to the uncertainty limit at \( t = 0 \).
 \end{enumerate}
 
 \end{document}
