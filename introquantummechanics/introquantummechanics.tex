@@ -1622,7 +1622,7 @@ where \( A \) and \( a \) are constants (\( a \) is real and positive).
 	\]
 	can be handled by ``completing the square'': Let \( y \equiv \sqrt{a}\!\left[ x + \!\left( b/2a \right) \right] \), and note that \( \!\left( ax^{2} + bx \right) = y^{2} - \!\left( b^{2}/4a \right) \). \textit{Answer}:
 	\[
-		\Psi \!\left( x,t \right) = \!\left( \frac{2a}{\pi}^{1/4} \right)\frac{e^{-ax^{2} / \!\left[ 1 + \!\left( 2i \hbar at / m \right) \right]}}{\sqrt{1 + \!\left( 2i \hbar at / m \right)}} 
+		\Psi \!\left( x,t \right) = \!\left( \frac{2a}{\pi} \right)^{1/4}\frac{e^{-ax^{2} / \!\left[ 1 + \!\left( 2i \hbar at / m \right) \right]}}{\sqrt{1 + \!\left( 2i \hbar at / m \right)}} 
 	\]
 	\item Find \( \abs{\Psi \!\left( x,t \right)}^{2} \). Express your answer in terms of the quantity
 	\[
@@ -1693,6 +1693,7 @@ where \( A \) and \( a \) are constants (\( a \) is real and positive).
 	\[
 		\int^{\infty}_{-\infty} \abs{\Psi \!\left( x,t \right)}^{2} \, dx = \sqrt{\frac{2}{\pi}}\int^{\infty}_{-\infty} we^{-2 \!\left( wx \right)^{2}} \, dx = \sqrt{\frac{2}{\pi}} \cdot w \cdot \sqrt{\frac{\pi}{2}}\frac{1}{w} = 1   
 	\]
+	As time \( t \) increases, \( \abs{\Psi}^{2} \) widens and flattens at the origin.
 	\begin{center}
 	\includegraphics[width=0.85\textwidth]{../chap2/chap2ex2.22c.pdf}
 	\end{center}
@@ -1708,7 +1709,7 @@ where \( A \) and \( a \) are constants (\( a \) is real and positive).
 	\begin{align*}
 		\abs{M}^{2} & = M^{*}M = \sqrt{\frac{2a}{\pi \!\left( 1 + i \theta \right)\!\left( 1 - i \theta \right)}} = \sqrt{\frac{2a}{\pi \!\left( 1 + \theta^{2} \right)}} \\
 		\gamma^{*} + \gamma & = \frac{a}{1 - i \theta} + \frac{a}{1 + i \theta} = \frac{2a}{1 + \theta^{2}} \\
-		\frac{\gamma^{*}}{\lambda^{*} + \gamma} & = \!\left( \frac{a}{1 - i \theta} \right)\!\left( \frac{1 + \theta^{2}}{2a} \right) = \frac{\!\left( 1 + i \theta \right)\!\left( 1 - i \theta \right)}{2 \!\left( 1 - i \theta \right)} = \frac{1 + i \theta}{2} = \frac{a}{2 \lambda} \\
+		\frac{\gamma^{*}}{\gamma^{*} + \gamma} & = \!\left( \frac{a}{1 - i \theta} \right)\!\left( \frac{1 + \theta^{2}}{2a} \right) = \frac{\!\left( 1 + i \theta \right)\!\left( 1 - i \theta \right)}{2 \!\left( 1 - i \theta \right)} = \frac{1 + i \theta}{2} = \frac{a}{2 \gamma} \\
 		\abs{M}^{2}\sqrt{\frac{\pi}{\gamma^{*} + \gamma}} & = \sqrt{\frac{2a}{\pi \!\left( 1 + \theta^{2} \right)}\!\left( \frac{\pi \!\left( 1 + \theta^{2} \right)}{2a} \right)} = 1
 	\end{align*}
 	Now we may proceed:
@@ -1740,7 +1741,7 @@ where \( A \) and \( a \) are constants (\( a \) is real and positive).
 	\[
 		\sigma_{x}\sigma_{p} = \frac{\sqrt{a}}{w}\frac{\hbar}{2} = \sqrt{1 + \!\left( 2 \hbar at / m \right)^{2}}\frac{\hbar}{2} \ge \frac{\hbar}{2}
 	\]
-	The system is closest to the uncertainty limit at \( t = 0 \).
+	The system is saturated at the uncertainty limit at \( t = 0 \), where we have equality. Otherwise, the uncertainty principle holds.
 \end{enumerate}
 
 \subsection{\textsf{2.5 - The Delta-Function Potential}}
@@ -1748,9 +1749,55 @@ where \( A \) and \( a \) are constants (\( a \) is real and positive).
 \qs{2.26}{What is the Fourier transform of \( \delta \!\left( x \right) \)? Using Plancherel's theorem, show that
 \[
 	\delta \!\left( x \right) = \frac{1}{2 \pi}\int^{\infty}_{-\infty} e^{ikx} \, dk  
-\]}
+\]
+\textit{Comment}: This formula gives any respectable mathematician apoplexy. Although the integral is clearly infinite when \( x = 0 \), it doesn't converge (to zero or anything else) when \( x \neq 0 \), since the integrand oscillates forever. There are ways to patch it up (for instance, you can integrate from \( -L \) to \( +L \), and interpret equation 2.144 to mean the \textit{average} value of the finite integral, as \( L \rightarrow \infty \)). The source of the problem is that the delta function doesn't meet the requirement (square-integrability) for Plancherel's theorem (see footnote 33). In spite of this, Equation 2.144 can be extremely useful, if handled with care.}
 
-By Plancherel's theorem, 
+The Fourier transform of \( f \!\left( x \right) = \delta \!\left( x \right) \), \( F \!\left( k \right) \), is
+\[
+	F \!\left( k \right) = \frac{1}{\sqrt{2 \pi}}\int^{\infty}_{-\infty} \delta \!\left( x \right)e^{-ikx} \, dx = \frac{1}{\sqrt{2 \pi}}
+\]
+Then the inverse Fourier transform of \( 1 / \sqrt{2 \pi} \), by Plancherel's theorem, is
+\[
+	 f \!\left( x \right) = \delta \!\left( x \right) = \frac{1}{2 \pi}\int^{\infty}_{-\infty} e^{ikx} \, dk 
+\]
+
+% QUESTION 27
+\qs{2.27}{Consider the \textit{double} delta-function potential
+\[
+	V \!\left( x \right) = - \alpha \!\left[ \delta \!\left( x + a \right) + \delta \!\left( x - a \right) \right] 
+\]
+where \( \alpha \) and \( a \) are positive constants.
+\begin{enumerate}[label=(\alph*)]
+	\item Sketch this potential.
+	\item How many bound states does it possess? Find the allowed energies, for \( \alpha = \hbar^{2} / ma \) and for \( \alpha = \hbar^{2} / 4ma \), and sketch the wave functions.
+\end{enumerate}}
+
+\begin{enumerate}[label=(\alph*)]
+	\item 
+	\item We have the Schr\"odinger equation
+	\[
+		-\frac{\hbar^{2}}{2m} \frac{d^2 \psi}{d x^2} - \alpha \!\left[ \delta \!\left( x + a \right) + \delta \!\left( x - a \right) \right]\psi = E \psi 
+	\]
+	Consider three regions: \( \!\left( -\infty,-a \right) \), \( \!\left( -a,+a \right) \), and \( \!\left( +a,+\infty \right) \). Since we consider only the bound states, we take \( E < 0 \).
+
+	\textbf{Region I:} \( \!\left( -\infty,-a \right) \)
+
+	We have \( V \!\left( x \right) = 0 \), leaving us with
+	\[
+		\frac{d^2 \psi}{d x^2} = -\frac{2mE}{\hbar^{2}}\psi = \kappa^{2}\psi 
+	\]
+	where \( \kappa = \sqrt{-2mE} / \hbar \). Its general solution is
+	\[
+		\psi \!\left( x \right) = Ae^{-\kappa x} + Be^{\kappa x} 
+	\]
+	As \( x \rightarrow -\infty \), \( Ae^{-\kappa x} \) blows up, so that forces \( A = 0 \). Then along this region we have
+	\[
+		\psi \!\left( x \right) = Be^{\kappa x} 
+	\]
+	\textbf{Region II:} \( \!\left( -a,+a \right) \)
+
+	
+\end{enumerate}
 
 
 \end{document}
