@@ -1773,7 +1773,10 @@ where \( \alpha \) and \( a \) are positive constants.
 \end{enumerate}}
 
 \begin{enumerate}[label=(\alph*)]
-	\item 
+	\item \leavevmode
+	\begin{center}
+	\includegraphics[width=0.85\textwidth]{../chap2/chap2ex2.27a.pdf}
+	\end{center}
 	\item We have the Schr\"odinger equation
 	\[
 		-\frac{\hbar^{2}}{2m} \frac{d^2 \psi}{d x^2} - \alpha \!\left[ \delta \!\left( x + a \right) + \delta \!\left( x - a \right) \right]\psi = E \psi 
@@ -1796,7 +1799,108 @@ where \( \alpha \) and \( a \) are positive constants.
 	\]
 	\textbf{Region II:} \( \!\left( -a,+a \right) \)
 
-	
+	The same structure of the general solution holds:
+	\[
+		\psi \!\left( x \right) = Ce^{-\kappa x} + De^{\kappa x} 
+	\]
+	albeit in this case, with boundary conditions \( x = \pm a \), neither term goes off to infinity, so we keep both.
+
+	\textbf{Region III:} \( \!\left( +a,+\infty \right) \)
+
+	Using the same general solution structure
+	\[
+		\psi \!\left( x \right) = Fe^{-\kappa x} + Ge^{\kappa x} 
+	\]
+	We apply the boundary conditions for this region, and seeing as \( Ge^{\kappa x} \) explodes as \( x \rightarrow +\infty \), we keep
+	\[
+		\psi \!\left( x \right) = Fe^{-\kappa x} 
+	\]
+	Now, we can write
+	\[
+		\psi \!\left( x \right) = \begin{cases}
+			Be^{\kappa x}, & x \le -a \\
+			Ce^{-\kappa x} + De^{\kappa x}, & -a \le x \le a \\
+			Fe^{-\kappa x}, & a \le x
+		\end{cases} 
+	\]
+	We wish to be clever, so make one observation about structure: \( B \) and \( F \), and \( C \) and \( D \), are interchangeable if we map from \( x \mapsto -x \). This implies \textbf{horizontal symmetry} about the origin; indeed, if we recall back to exercise 2.1(c), if \( V \!\left( x \right) \) is even, then \( \psi \!\left( x \right) \) can be decomposed into even and odd constituents. This means that we need only find \( \psi \!\left( x \right) \) over \( \!\left( 0,+\infty \right) \), and we will immediately have it for the other half.
+
+	First the even case. I will write \( \kappa \), but for this section the reader should assume \( \kappa = \kappa_{\text{even}} \). Using the derivation
+	\[
+		\psi_{\text{even}} \!\left( x \right) = \frac{1}{2}\!\left[ \psi \!\left( x \right) + \psi \!\left( -x \right) \right]
+	\]
+	Fix \( x \ge a \). It follows that \( \psi \!\left( x \right) = Fe^{-\kappa x} \), but when \( -x \le -a \), then \( \psi \!\left( -x \right) = Be^{-\kappa x} \). Then 
+	\[
+		\psi_{\text{even}}\!\left( x \right) = \frac{1}{2}\!\left( B + F \right)e^{-\kappa x} = \frac{F'}{2}e^{-\kappa x}
+	\]
+	where we define \( F' = B + F \). Next, for \( 0 \le x \le a \), we have
+	\[
+		\psi_{\text{even}}\!\left( x \right) = \frac{1}{2}\!\left( C + D \right)\!\left( e^{-\kappa x} + e^{\kappa x} \right) = \!\left( C + D \right)\cosh\!\left(\kappa x\right) = D' \cosh\!\left(\kappa x\right)
+	\]
+	where \( D' = C + D \). At last, we have the even component of \( \psi \):
+	\[
+		\psi_{\text{even}}\!\left( x \right) = \begin{cases}
+			\psi \!\left( -x \right), & x \le 0 \\
+			D'\cosh\!\left(\kappa x\right), & 0 \le x \le a \\
+			\displaystyle{\frac{F'}{2}e^{-\kappa x}}, & a \le x
+		\end{cases} 
+	\]
+	Now we apply the continuity constraint for \( \psi \) and derive the jump equation for \( d \psi / dx \).
+	\begin{align*}
+		D'\cosh\!\left(\kappa a\right) & = \psi \!\left( a \right) = \frac{F'}{2}e^{-\kappa a} \\
+		D'\kappa \sinh\!\left(\kappa a\right) & = \frac{d \psi}{d x}\!\left( a^{-} \right) \\ 
+		-\frac{F'\kappa}{2}e^{-\kappa a} & = \frac{d \psi}{d x}\!\left( a^{+} \right) \\
+		\Delta \!\left( \frac{d \psi}{d x} \right) & = \frac{d \psi}{d x}\!\left( a^{+} \right) - \frac{d \psi}{d x}\!\left( a^{-} \right) \\
+							   & = -\frac{F'\kappa}{2}e^{-\kappa a} - D'\kappa \!\left( \frac{e^{\kappa a} - e^{-\kappa a}}{2} \right)
+	\end{align*}
+	By equation 2.125,
+	\[
+		-\frac{F'\kappa}{2}e^{-\kappa a} - D'\kappa \!\left( \frac{e^{\kappa a} - e^{-\kappa a}}{2} \right) = -\frac{m \alpha}{\hbar^{2}}F'e^{-\kappa a} 
+	\]
+	Using our expression for \( \psi \!\left( a \right) \), substitute \( F'e^{-\kappa a} = D' \!\left( e^{\kappa a} + e^{-\kappa a} \right) \) to get
+	\[
+		-D'\kappa e^{\kappa a} = -\frac{m \alpha}{\hbar^{2}}D'\!\left( e^{\kappa a} + e^{-\kappa a} \right)
+	\]
+	Canceling the \( D' \)'s\footnote{Note that we necessarily have \( D' \neq 0 \), as we would also have \( F' = 0 \) and thus \( \psi = 0 \) otherwise.}, derive that \( \kappa_{\text{eevn}} \) must satisfy
+	\[
+		\kappa = \frac{m \alpha}{\hbar^{2}}\!\left( 1 + e^{-2 \kappa a} \right)
+	\]
+	Next, the odd case. In this section, \( \kappa = \kappa_{\text{odd}} \). We have
+	\[
+		\psi_{\text{odd}}\!\left( x \right) = \begin{cases}
+			-\psi \!\left( -x \right), & x \le 0 \\
+			C'\sinh\!\left(\kappa x\right), & 0 \le x \le a \\
+			\displaystyle{\frac{B'}{2}e^{-\kappa x}}, & a \le x
+		\end{cases} 
+	\]
+	where \( C' = D - C \) and \( B' = F - B \). Redoing our computations for \( \psi \) continuity and the \( d \psi / dx \) jump equation:
+	\begin{align*}
+		C'\sinh\!\left(\kappa a\right) & = \psi \!\left( a \right) = \frac{B'}{2}e^{-\kappa a} \\
+		C'\kappa \cosh\!\left(\kappa a\right) & = \frac{d \psi}{d x}\!\left( a^{-} \right) \\ 
+		-\frac{B'\kappa}{2}e^{-\kappa a} & = \frac{d \psi}{d x}\!\left( a^{+} \right) \\
+		\Delta \!\left( \frac{d \psi}{d x} \right) & = \frac{d \psi}{d x}\!\left( a^{+} \right) - \frac{d \psi}{d x}\!\left( a^{-} \right) \\
+							   & = -\frac{B'\kappa}{2}e^{-\kappa a} - C'\kappa \!\left( \frac{e^{\kappa a} + e^{-\kappa a}}{2} \right)
+	\end{align*}
+	Once more by equation 2.125:
+	\[
+		-\frac{B'\kappa}{2}e^{-\kappa a} - C'\kappa \!\left( \frac{e^{\kappa a} + e^{-\kappa a}}{2} \right) = -\frac{m \alpha}{\hbar^{2}}B'e^{-\kappa a}
+	\]
+	Substitute \( B'e^{-\kappa a} = C' \!\left( e^{\kappa a} - e^{-\kappa a} \right) \) to get
+	\[
+		-C'\kappa e^{\kappa a} = -\frac{m \alpha}{\hbar^{2}}C'\!\left( e^{\kappa a} - e^{-\kappa a} \right) 
+	\]
+	and now we can conclude that \( \kappa_{\text{odd}} \) satisfies
+	\[
+		\kappa = \frac{m \alpha}{\hbar^{2}}\!\left( 1 - e^{-2 \kappa a} \right) 
+	\]
+	With both expressions, we can see in each case that these are transcendental equations that must be numerically solved. Since \( \kappa \) is in units of inverse length, we can define \( z = \kappa a \) as a unitless quantity, and rewrite our even and odd expressions of \( \kappa \) as 
+	\[
+		z = c \!\left( 1 \pm e^{-2z} \right) 
+	\]
+	where \( c = m \alpha a / \hbar^{2} \). 
+	\begin{center}
+	\includegraphics[width=0.85\textwidth]{../chap2/chap2ex2.27b_z.pdf}
+	\end{center}
 \end{enumerate}
 
 
