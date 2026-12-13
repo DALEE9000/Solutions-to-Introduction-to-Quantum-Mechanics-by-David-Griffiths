@@ -1088,7 +1088,7 @@ where \( \alpha \) and \( a \) are positive constants.
 	\[
 		-D'\kappa e^{\kappa a} = -\frac{m \alpha}{\hbar^{2}}D'\!\left( e^{\kappa a} + e^{-\kappa a} \right)
 	\]
-	Canceling the \( D' \)'s\footnote{Note that we necessarily have \( D' \neq 0 \), as we would also have \( F' = 0 \) and thus \( \psi = 0 \) otherwise.}, derive that \( \kappa_{\text{eevn}} \) must satisfy
+	Canceling the \( D' \)'s\footnote{Note that we necessarily have \( D' \neq 0 \), as we would also have \( F' = 0 \) and thus \( \psi = 0 \) otherwise.}, derive that \( \kappa_{\text{even}} \) must satisfy
 	\[
 		\kappa = \frac{m \alpha}{\hbar^{2}}\!\left( 1 + e^{-2 \kappa a} \right)
 	\]
@@ -1124,9 +1124,39 @@ where \( \alpha \) and \( a \) are positive constants.
 	\[
 		z = c \!\left( 1 \pm e^{-2z} \right) 
 	\]
-	where \( c = m \alpha a / \hbar^{2} \). 
+	where \( c = m \alpha a / \hbar^{2} \). Graphically:
 	\begin{center}
 	\includegraphics[width=0.85\textwidth]{../chap2/chap2ex2.27b_z.pdf}
+	\end{center}
+	Let's take a step back. Conceptually, what do our expressions of \( \kappa \) mean? The points of intersection are \textbf{where the bound states exist}. For our punch line: \( \alpha = \hbar^{2} / ma \) corresponds to \( c = 1 \), and \( \alpha = \hbar^{2} / 4ma \) to \( c = 1/4 \). This is the origin of those numbers on our graph; the intersections correspond to the bound states.
+
+	In the odd case, you may observe that \( z = c \!\left( 1 - e^{-2z} \right) \) is additionally equal at \( z = 0 \). Mathematically, this is correct. But \textit{physically}, it is an impossible solution, as \( z = \kappa a = 0 \) implies \( \kappa = 0 \), and if we recall our definition for \( \kappa \):
+	\[
+		\kappa = \frac{\sqrt{-2mE}}{\hbar} \quad \implies \quad E = -\frac{\hbar^{2}\kappa^{2}}{2m} 
+	\]
+	we would require \( E = 0 \) too, a contradiction -- the definition of a bound state is \( E < 0 \)!
+
+	Generally speaking, we see that there are values of \( c \) for which \( z / c \) intersects each of \( 1 + e^{-2z} \) and \( 1 - e^{-2z} \) once. In the first case, consider \( g \!\left( z \right) = z / c - 1 - e^{-2z} \). At \( z = 0 \), \( g \!\left( 0 \right) = -2 \), and as \( z \rightarrow +\infty \), \( g \!\left( z \right) \rightarrow +\infty \). By the Intermediate Value Theorem, there must be some \( z_{0} \) such that \( g \!\left( z_{0} \right) = 0 \), which is where \( z / c \) and \( 1 + e^{-2z} \) intersect. If we compute \( g'\!\left( z \right) = 1/c + 2e^{-2z} \), we see that \( g \!\left( z \right) \) monotonically increases for all \( z \); from which it follows there is a unique \( z_{0} \) such that the two curves intersect, so long as \( c > 0 \).
+
+	With the odd case, define \( h \!\left( z \right) = 1 - e^{-2z} - z/c \). At \( z = 0 \), \( h \!\left( 0 \right) = 0 \). Differentiating, we find \( h'\!\left( z \right) = 2e^{-2z} - 1/c \). Once again at \( z = 0 \), \( h'\!\left( 0 \right) = 2 - 1/c \). Now we must proceed in two cases: when \( h'\!\left( 0 \right) > 0 \), corresponding to \( c > 1/2 \), and when \( h'\!\left( 0 \right) \le 0 \), for when \( c \le 1/2 \). Lastly, the second derivative is \( h''\!\left( z \right) = -4e^{-2z} \), ascertaining that \( h \!\left( z \right) \) is concave downward for all positive \( z \). 
+
+	In the first case of \( h'\!\left( z \right) \), \( 1 - e^{-2z} \) ascends faster than \( z / c \) at \( z = 0 \).  But as \( z \rightarrow +\infty \), since \( 1 - e^{-2z} \) is bounded above at 1 and \( z / c \) grows indefinitely, it must be that at some \( z_{0} \), \( h \!\left( z_{0} \right) = 0 \), and we have an intersection by the Intermediate Value Theorem. Since \( h''\!\left( z \right) < 0 \) for all positive \( z \), this \( z_{0} \) is unique, as a concave function has at most two zeros: \( 0 \) and \( z_{0} \). Otherwise, if \( h'\!\left( 0 \right) \le 0 \), the sign of \( h'\!\left( z \right) \) is only negative as we move away from 0, meaning the distance between the two curves only widens.
+
+	\textbf{Thus, we have two bound states when \( \bm{c > 1/2} \), and one otherwise.} In particular, when \( \alpha = \hbar^{2} / ma \), \( c = 1 \) and we have two bound states, while \( \alpha = \hbar^{2} / 4ma \) corresponding to \( c = 1/4 \) grants us only one. Our energies are, using the values of \( z \) in our plot to substitute \( \kappa^{2} = z^{2} / a^{2} \) for our energy expression:
+
+	\( c = 1 \) or \( \alpha = \hbar^{2} / ma \):
+	\[
+		 E_{\text{odd}} = -0.635 \frac{\hbar^{2}}{2ma^{2}}, \quad E_{\text{even}} = -1.23 \frac{\hbar^{2}}{2ma^{2}}
+	\]
+	\( c = 1/4 \) or \( \alpha = \hbar^{2} / 4ma \):
+	\[
+		E_{\text{even}} = -0.136 \frac{\hbar^{2}}{2ma^{2}}
+	\]
+	when comparing to the single well potential, which has bound state energy \( E = -\hbar^{2} / 2ma^{2} \) for \( \alpha = \hbar^{2} / ma \), we see that the even energies are below and odd energies are above it for that value of \( \alpha \). When \( \alpha = \hbar^{2} / 4ma \) for the single well potential, we have bound state energy \( E = -m \alpha^{2} / 2 \hbar^{2} = -\hbar^{2} / 32ma^{2} \), in which case the even energy for that \( \alpha \) in the double well potential is lower -- in fact, 2.2 times deeper than in the single well; compare against 1.23 times for \( c = 1 \).
+
+	Finally, the plot of the wave functions (which we do not normalize):
+	\begin{center}
+	\includegraphics[width=1.0\textwidth]{../chap2/chap2ex2.27b_psi.pdf}
 	\end{center}
 \end{enumerate}
 
