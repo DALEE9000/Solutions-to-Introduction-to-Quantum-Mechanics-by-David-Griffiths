@@ -2280,9 +2280,50 @@ which is the inverse transmission in the \( E = V_{0} \) case!
 \item For \( E > V_{0} \), calculate the transmission coefficient for the step potential, and check that \( T + R = 1 \). 
 \end{enumerate}}
 
-Along \( x \le 0 \), the Schr\"odinger equation reads
+\begin{enumerate}[label=(\alph*)]
+	\item Along \( x \le 0 \), \( V \!\left( x \right) = 0 \), and the Schr\"odinger equation reads
 \[
-	
+	-\frac{\hbar^{2}}{2m}\frac{d^2 \psi}{d x^2} = E \psi \quad \implies \quad \frac{d^2 \psi}{d x^2} = -k^{2}\psi 
 \]
+where \( k = \sqrt{2mE} / \hbar \). Then the general solution is
+\[
+	 \psi \!\left( x \right) = Ae^{ikx} + Be^{-ikx}
+\]
+Secondly, for \( x > 0 \), \( V \!\left( x \right) = V_{0} \), and assuming \( E < V_{0} \), derive Schr\"odinger equation
+\[
+	-\frac{\hbar^{2}}{2m}\frac{d^2 \psi}{d x^2} + V_{0}\psi = E \psi \quad \implies \quad \frac{d^2 \psi}{d x^2} = l^{2}\psi  
+\]
+where \( l = \sqrt{-2m \!\left( E - V_{0} \right)} / \hbar \). This is solved with
+\[
+	\psi \!\left( x \right) = Ce^{lx} + De^{-lx} 
+\]
+and since we require boundedness as \( x \rightarrow +\infty \), \( C = 0 \), leaving us with
+\[
+	\psi \!\left( x \right) = De^{-lx} 
+\]
+Imposing the boundary conditions at the junction gives us 
+\begin{align*}
+	A + B & = \psi \!\left( 0 \right) = D \\
+	ik \!\left( A - B \right) & = \frac{d \psi}{d x}\!\left( 0 \right) = -lD
+\end{align*}
+Multiplying the first equation by \( -l \) and setting equal with the second produces
+\[
+	ik \!\left( A - B \right) = -l \!\left( A + B \right) 
+\]
+Rearranging yields
+\[
+	A \!\left( ik + l \right) = B \!\left( ik - l \right) 
+\]
+and taking the ratio \( B / A \):
+\[
+	\frac{B}{A} = \frac{ik + l}{ik - l} 
+\]
+along with computing the modulus, we may immediately conclude
+\[
+	\abs{\frac{B}{A}}^{2} = \frac{k^{2} + l^{2}}{k^{2} + l^{2}} = 1 
+\]
+which is a remarkable result: it is \textit{guaranteed} that we have total reflection.
+	\item 
+\end{enumerate}
 
 \end{document}
