@@ -1840,7 +1840,7 @@ where \( \alpha \) and \( a \) are positive constants.
 	where \( D' = C + D \). At last, we have the even component of \( \psi \):
 	\[
 		\psi_{\text{even}}\!\left( x \right) = \begin{cases}
-			\psi \!\left( -x \right), & x \le 0 \\
+			\psi_{\text{even}} \!\left( -x \right), & x \le 0 \\
 			D'\cosh\!\left(\kappa x\right), & 0 \le x \le a \\
 			\displaystyle{\frac{F'}{2}e^{-\kappa x}}, & a \le x
 		\end{cases} 
@@ -1868,7 +1868,7 @@ where \( \alpha \) and \( a \) are positive constants.
 	Next, the odd case. In this section, \( \kappa = \kappa_{\text{odd}} \). We have
 	\[
 		\psi_{\text{odd}}\!\left( x \right) = \begin{cases}
-			-\psi \!\left( -x \right), & x \le 0 \\
+			-\psi_{\text{odd}} \!\left( -x \right), & x \le 0 \\
 			C'\sinh\!\left(\kappa x\right), & 0 \le x \le a \\
 			\displaystyle{\frac{B'}{2}e^{-\kappa x}}, & a \le x
 		\end{cases} 
@@ -1893,7 +1893,7 @@ where \( \alpha \) and \( a \) are positive constants.
 	\[
 		\kappa = \frac{m \alpha}{\hbar^{2}}\!\left( 1 - e^{-2 \kappa a} \right) 
 	\]
-	With both expressions, we can see in each case that these are transcendental equations that must be numerically solved. Since \( \kappa \) is in units of inverse length, we can define \( z = \kappa a \) as a unitless quantity, and rewrite our even and odd expressions of \( \kappa \) as 
+	With both expressions, we can see in each case that these are transcendental equations that must be numerically solved.\footnote{Consider the limits where \( a \rightarrow \infty \) and \( a \rightarrow 0 \). In the former case, \( e^{-2 \kappa a} \rightarrow 0 \), and \( \kappa \rightarrow m \alpha / \hbar^{2} \). Intuitively, the distance between the wells grows so large that they individually behave like the single well potential. As for the latter case, \( e^{-2 \kappa a} \rightarrow 1 \), and \( \kappa_{\text{even}} = 2m \alpha / \hbar^{2} \) while \( \kappa_{\text{odd}} = 0 \) -- the wells merge into one of strength \( 2 \alpha \), the even state picks up the doubled strength, while in the odd state, as the odd wave function is zero at the origin, it picks up nothing.} Since \( \kappa \) is in units of inverse length, we can define \( z = \kappa a \) as a unitless quantity, and rewrite our even and odd expressions of \( \kappa \) as 
 	\[
 		z = c \!\left( 1 \pm e^{-2z} \right) 
 	\]
@@ -1933,5 +1933,356 @@ where \( \alpha \) and \( a \) are positive constants.
 	\end{center}
 \end{enumerate}
 
+\newpage
+\subsection{\textsf{2.6 - The Finite Square Well}}
+% QUESTION 29
+\qs{2.29}{Analyze the \textit{odd} bound state wave functions for the finite square well. Derive the transcendental equation for the allowed energies, and solve it graphically. Examine the two limiting cases. Is there always an odd bound state?}
+
+The odd wave function is derived from
+\[
+	\psi_{\text{odd}}\!\left( x \right) = \frac{1}{2}\!\left[ \psi \!\left( x \right) - \psi \!\left( -x \right) \right] 
+\]
+For this section, \( \psi = \psi_{\text{odd}} \). Fix \( x > a \). Then 
+\[
+	\psi \!\left( x \right) = \frac{1}{2}\!\left( Fe^{-\kappa x} - Be^{-\kappa x} \right) = \frac{1}{2}\!\left( F - B \right)e^{-\kappa x} = \frac{1}{2}B'e^{-\kappa x}
+\]
+where \( B' = F - B \). Next, for \( x \in \!\left( 0,+a \right) \), we have 
+\[
+	\psi \!\left( x \right) = \frac{1}{2}\!\left[ C \sin\!\left(lx\right) + D \cos\!\left(lx\right) + C \sin\!\left(lx\right) - D \cos\!\left(lx\right) \right] = C \sin\!\left(lx\right) 
+\]
+Our odd wave function is thus
+\[
+	\psi \!\left( x \right) = \begin{cases}
+		\displaystyle{\frac{1}{2}B'e^{-\kappa x}}, & x > a \\
+		C \sin\!\left(lx\right), & 0 < x < a \\
+		-\psi \!\left( -x \right), & x < 0
+	\end{cases} 
+\]
+Next, imposing continuity conditions for \( \psi \) and \( d \psi / dx \) at the junctions:
+\begin{align*}
+	\frac{1}{2}B'e^{-\kappa a} & = C \sin\!\left(la\right) \\
+	-\frac{\kappa}{2}B'e^{-\kappa a} & = Cl \cos\!\left(la\right)
+\end{align*}
+Dividing the second by the first gives us 
+\[
+	\kappa = -l \cot\!\left(la\right) 
+\]
+Now we re-write our equation by defining \( z \equiv la \) and \( z_{0} \equiv \!\left( a / \hbar \right)\sqrt{2mV_{0}} \). Then square both sides of our equation above to get
+\[
+	\kappa^{2} = l^{2}\cot^{2}\!\left(z\right) 
+\]
+Using the fact that \( \kappa^{2} + l^{2} = 2mV_{0} / \hbar^{2} \), add \( l^{2} \) to both sides to get
+\[
+	\kappa^{2} + l^{2} = \frac{2mV_{0}}{\hbar^{2}} = l^{2}\!\left[ 1 + \cot^{2}\!\left(z\right) \right] 
+\]
+Substituting \( l = z / a \) and multiplying through by \( a^{2} \), we have
+\[
+	z^{2}_{0} = z^{2}\!\left[ 1 + \cot^{2}\!\left(z\right) \right] \quad \implies \quad -\cot\!\left(z\right) = \sqrt{\!\left( z_{0}/z \right)^{2} - 1}
+\]
+where we pick the negative root as \( \kappa a = -z \cot\!\left(z\right) > 0 \), implying \( \cot\!\left(z\right) < 0 \), requiring the negative sign as the square root is positive. Graphically:
+\begin{center}
+	\includegraphics[width=0.85\textwidth]{../chap2/chap2ex2.29.pdf}
+\end{center}
+We consider two limiting cases:
+
+\textbf{1. Wide, deep well.} With \( z_{0} \rightarrow \infty \), the curve \( \sqrt{\!\left( z_{0}/z \right)^{2} - 1} \) grows substantially, meaning that its intersections with \( -\cot\!\left(z\right) \) are where the latter also blows up, i.e. slightly before \( z_{n} = n \pi \). Using the definition that \( z = la \), approximate
+\[
+	z^{2}_{n} = \frac{2ma^{2}}{\hbar^{2}}\!\left( E + V_{0} \right) \approx n^{2} \pi^{2} \quad \implies \quad E + V_{0}\approx \frac{n^{2}\pi^{2}\hbar^{2}}{2ma^{2}}
+\]
+Given that our finite well is of length \( 2a \), we may reflect that by multiplying both numerator and denominator by \( 4 \), and writing
+\[
+	E + V_{0} \approx \frac{\!\left( 2n \right)^{2}\pi^{2}\hbar^{2}}{2m \!\left( 2a \right)^{2}} = \frac{N^{2}\pi^{2}\hbar^{2}}{2m \!\left( 2a \right)^{2}} 
+\]
+where \( N = 2n \) reflects that for the odd wave function, the other half of the infinite square well energies show up, but for even \( N = 2, 4, 6, ... \).
+
+\textbf{2. Shallow, narrow well.} Observe that \( -\cot\!\left(z\right) = 0 \) when \( z = \pi / 2 \), and is negative over \( z \in \!\left( 0, \pi / 2 \right) \). Since \( \sqrt{\!\left( z_{0}/z \right)^{2} - 1} \ge 0 \), and is real only when \( z \le z_{0} \), the lowest \( z_{0} \) for which we can have equality is \( z_{0} = \pi / 2 \); here, \( \kappa a = -z \cot\!\left(z\right) = 0 \) and thus \( E = 0 \). Since the bound state requires \( E < 0 \), \( z_{0} = \pi / 2 \) itself does not count and the wave function fails to be normalizable. Ergo, when \( z_{0} \le \pi / 2 \), \textbf{the odd wave function has no bound state energies}.
+
+Physically, we can concretely express \( z_{0} \) in terms of \( a \) and \( V_{0} \), and deduce
+\[
+	z_{0} = \frac{a}{\hbar}\sqrt{2mV_{0}} > \frac{\pi}{2} \quad \implies \quad V_{0} > \frac{\pi^{2}\hbar^{2}}{2m \!\left( 2a \right)^{2}} 
+\]
+where the right-hand side is the ground state of the infinite well of width \( 2a \)! This is some wonderful insight! For the even wave function, irrespective of how small \( V_{0} \) is, we indeed only mandate \( V_{0} > 0 \) to have \textit{any} bound state. In the case of the odd wave function, however, we have the stricter requirement that \( V_{0} \) be deeper than the ground-state energy of an infinite well of width \( 2a \) to have at least one bound state.
+
+\vspace{12pt}
+% QUESTION 2.33
+\qs{2.33}{Determine the transmission coefficient for a rectangular \textit{barrier} (same as Equation 2.145, only with \( V \!\left( x \right) = +V_{0} > 0 \) in the region \( -a < x < a \)). Treat separately the three cases \( E < V_{0} \), \( E = V_{0} \), and \( E > V_{0} \) (note that the wave function inside the barrier is different in the three cases). \textit{Partial answer:} For \( E < V_{0} \),
+\[
+	T^{-1} = 1 + \frac{V^{2}_{0}}{4E \!\left( V_{0} - E \right)}\sinh^{2}\!\left(\frac{2a}{\hbar}\sqrt{2m \!\left( V_{0} - E \right)}\right) 
+\]}
+
+We have the potential
+\[
+	V \!\left( x \right) = \begin{cases}
+		+V_{0}, & -a < x < a \\
+		0, & \abs{x} > a
+	\end{cases} 
+\]
+for which, following eqs. 2.158 and 2.162, the Schr\"odinger equation is solved by wave function \( \psi \!\left( x \right) = Ae^{ikx} + Be^{-ikx} \) for \( x < -a \) and \( \psi \!\left( x \right) = Fe^{ikx} \) for \( x > a \), where \( k = \sqrt{2mE} / \hbar \).
+
+Meanwhile, within \( -a < x < a \), we solve
+\[
+	-\frac{\hbar^{2}}{2m}\frac{d^2 \psi}{d x^2} + V_{0}\psi = E \psi \quad \implies \quad \frac{d^2 \psi}{d x^2} = -\frac{2m \!\left( E - V_{0} \right)}{\hbar^{2}}\psi
+\]
+
+\textbf{Case I:} \( E < V_{0} \)
+
+Since \( E - V_{0} < 0 \), define
+\[
+	l \equiv \frac{\sqrt{-2m \!\left( E - V_{0} \right)}}{\hbar} = \frac{\sqrt{2m \!\left( V_{0} - E \right)}}{\hbar} > 0
+\]
+and write the Schr\"odinger equation as 
+\[
+	\frac{d^2 \psi}{d x^2} = l^{2}\psi 
+\]
+which has general solution
+\[
+	\psi \!\left( x \right) = C \cosh\!\left(lx\right) + D \sinh\!\left(lx\right)
+\]
+And now we impose our boundary conditions in \( \psi \) and \( d \psi / dx \) at the junctions to solve for our unknowns:
+\begin{align*}
+	Ae^{-ika} + Be^{ika} & = \psi \!\left( -a \right) = C \cosh\!\left(la\right) - D \sinh\!\left(la\right) \\
+	ik \!\left( Ae^{-ika} - Be^{ika} \right) & = \frac{d \psi}{d x}\!\left( -a \right) = l \!\left[ -C \sinh\!\left(la\right) + D \cosh\!\left(la\right) \right] \\
+	Fe^{ika} & = \psi \!\left( a \right) = C \cosh\!\left(la\right) + D \sinh\!\left(la\right) \\
+	ikFe^{ika} & = \frac{d \psi}{d x}\!\left( a \right) = l \!\left[ C \sinh\!\left(la\right) + D \cosh\!\left(la\right) \right]
+\end{align*}
+Take the \( x = a \) equations into matrix form and write
+\[
+	\begin{bmatrix}
+		\cosh\!\left(la\right) & \sinh\!\left(la\right) \\
+		l \sinh\!\left(la\right) & l \cosh\!\left(la\right)
+	\end{bmatrix}
+	\begin{bmatrix}
+		C \\
+		D
+	\end{bmatrix}
+	= Fe^{ika}
+	\begin{bmatrix}
+		1 \\
+		ik
+	\end{bmatrix}
+\]
+which is solved by
+\[
+	\begin{bmatrix}
+		C \\
+		D
+	\end{bmatrix} =
+	\frac{Fe^{ika}}{l}
+	\begin{bmatrix}
+		l \cosh\!\left(la\right) & -\sinh\!\left(la\right) \\
+		-l \sinh\!\left(la\right) & \cosh\!\left(la\right)
+	\end{bmatrix}
+	\begin{bmatrix}
+		1 \\
+		ik
+	\end{bmatrix} = \frac{Fe^{ika}}{l}
+	\begin{bmatrix}
+		l \cosh\!\left(la\right) - ik \sinh\!\left(la\right) \\
+		-l \sinh\!\left(la\right) + ik \cosh\!\left(la\right)
+	\end{bmatrix}
+\]
+In the \( x = -a \) equations, multiply the first through by \( ik \) and sum. Then we derive an equation in terms of \( A \), \( C \), and \( D \):
+\[
+	2Ae^{-ika} = \!\left( C + \frac{Dl}{ik} \right)\cosh\!\left(la\right) - \!\left( D + \frac{Cl}{ik} \right)\sinh\!\left(la\right)
+\]
+First we ought to substitute our \( C \) and \( D \) into the parentheses quantities and evaluate:
+\begin{align*}
+	C + \frac{Dl}{ik} & = \frac{Fe^{ika}}{l}\!\left[ \!\left( l \cosh\!\left(la\right) - ik \sinh\!\left(la\right) \right) + \frac{l}{ik}\!\left( -l \sinh\!\left(la\right) + ik \cosh\!\left(la\right) \right) \right] \\
+	 & = Fe^{ika}\!\left[ 2 \cosh\!\left(la\right) - \!\left( \frac{ik}{l} + \frac{l}{ik} \right)\sinh\!\left(la\right) \right] \\ 
+	 & = Fe^{ika}\!\left[ 2 \cosh\!\left(la\right) - i\!\left( \frac{k^{2} - l^{2}}{kl} \right)\sinh\!\left(la\right) \right] \\ 
+	D + \frac{Cl}{ik} & = \frac{Fe^{ika}}{l}\!\left[ \!\left( -l \sinh\!\left(la\right) + ik \cosh\!\left(la\right) \right) + \frac{l}{ik}\!\left( l \cosh\!\left(la\right) - ik \sinh\!\left(la\right) \right) \right] \\
+			  & = Fe^{ika}\!\left[ -2 \sinh\!\left(la\right) + \!\left( \frac{ik}{l} + \frac{l}{ik} \right)\cosh\!\left(la\right) \right] \\
+			  & = Fe^{ika}\!\left[ -2 \sinh\!\left(la\right) + i\!\left( \frac{k^{2} - l^{2}}{kl} \right)\cosh\!\left(la\right) \right]
+\end{align*}
+Next, we get an equation in \( A \) and \( F \):
+\begin{align*}
+	2Ae^{-ika} & = 2Fe^{ika}\!\left[ \cosh^{2}\!\left(la\right) + \sinh^{2}\!\left(la\right) - i \!\left( \frac{k^{2} - l^{2}}{kl} \right)\sinh\!\left(la\right)\cosh\!\left(la\right) \right] \\
+	 & = 2Fe^{ika}\!\left[ \cosh\!\left(2la\right) - \frac{i}{2}\!\left( \frac{k^{2} - l^{2}}{kl} \right)\sinh\!\left(2la\right) \right] \\
+	\implies \abs{\frac{A}{F}}^{2} & = \cosh^{2}\!\left(2la\right) + \frac{1}{4}\!\left( \frac{k^{2} - l^{2}}{kl} \right)^{2}\sinh^{2}\!\left(2la\right) \\
+				       & = 1 + \!\left[ \frac{1}{4}\!\left( \frac{k^{2} - l^{2}}{kl} \right)^{2} + 1 \right]\sinh^{2}\!\left(2la\right) \\
+				       & = 1 + \!\left[ \frac{k^{4} + 2 \!\left( kl \right)^{2} + l^{4}}{4 \!\left( kl \right)^{2}} \right]\sinh^{2}\!\left(2la\right) \\
+				       & = 1 + \frac{1}{4}\!\left( \frac{k^{2} + l^{2}}{kl} \right)^{2}\sinh^{2}\!\left(2la\right)
+\end{align*}
+Evaluating the \( k \), \( l \) term:
+\[
+	\!\left( \frac{k^{2} + l^{2}}{kl} \right)^{2} = \frac{4m^{2}V^{2}_{0}}{4m^{2}E \!\left( V_{0} - E \right)} = \frac{V^{2}_{0}}{E \!\left( V_{0} - E \right)}
+\]
+which at last takes us to
+\begin{align*}
+	T^{-1} & = \abs{\frac{A}{F}}^{2} = 1 + \frac{V^{2}_{0}}{4E \!\left( V_{0} - E \right)}\sinh^{2}\!\left(2la\right) \\
+	       & = 1 + \frac{V^{2}_{0}}{4E \!\left( V_{0} - E \right)}\sinh^{2}\!\left(\frac{2a}{\hbar}\sqrt{2m \!\left( V_{0} - E \right)}\right)
+\end{align*}
+Consider the limit \( a \rightarrow 0 \). Then we see that \( T^{-1} \rightarrow 1 \), aligning with the intuition that a barrier with a small distance renders it certain that transmission occurs. Otherwise, if \( la \rightarrow \infty \), then \( \sinh^{2}\!\left(2la\right) \approx e^{4la} / 4 \), and \( T^{-1} \) and \( T \) are approximated as 
+\[
+	 T^{-1} \approx \frac{V^{2}_{0}}{16E \!\left( V_{0} - E \right)}e^{4la} \quad \implies \quad T \approx \frac{16E \!\left( V_{0} - E \right)}{V^{2}_{0}}e^{-4la}
+\]
+and in the large barrier, we have \( T \rightarrow 0 \), rendering it improbable but not impossible that the particle tunnels through the barrier. Note that the rate of decay is a function of \( l = \sqrt{2m \!\left( V_{0} - E \right)} / \hbar \).
+
+\textbf{Case II:} \( E = V_{0} \)
+
+We are left with the Schr\"odinger equation in form
+\[
+	\frac{d^2 \psi}{d x^2} = 0 
+\]
+with general solution
+\[
+	\psi \!\left( x \right) = Cx + D 
+\]
+From the boundary conditions, derive
+\begin{align*}
+	Ae^{-ika} + Be^{ika} & = \psi \!\left( -a \right) = -Ca + D \\
+	ik \!\left( Ae^{-ika} - Be^{ika} \right) & = \frac{d \psi}{d x}\!\left( -a \right) = C \\ 
+	Fe^{ika} & = \psi \!\left( a \right) = Ca + D \\
+	ikFe^{ika} & = \frac{d \psi}{d x}\!\left( a \right) = C
+\end{align*}
+Multiply the first equation by \( ik \) and add the \( x = -a \) equations to eliminate the \( B \) term:
+\[
+	2ikAe^{-ika} = C \!\left( 1 - ika \right) + iDk 
+\]
+Then multiply the third equation through by \( -ik \) to get \( -ikFe^{ika} = -iCka - iDk \) and add to the above to get
+\[
+	ik \!\left( 2Ae^{-ika} - Fe^{ika} \right) = C \!\left( 1 - 2ika \right)
+\]
+Lastly, substitute the fourth equation, which gives an expression for \( C \) in terms of \( F \), cancel the \( ik \) factors, and find
+\[
+	2Ae^{-ika} - Fe^{ika} = Fe^{ika}\!\left( 1 - 2ika \right) 
+\]
+Finally, some rearranging: add \( Fe^{ika} \), multiply through by \( e^{ika} \), and cancel the \( 2 \) factor, divide by \( F \), and then compute the squared modulus \( \abs{A/F}^{2} \) as 
+\[
+	\abs{\frac{A}{F}}^{2} = 1 + \!\left( ka \right)^{2}
+\]
+More explicitly, recalling that \( k = \sqrt{2mE} / \hbar \) and \( E = V_{0} \), we have
+\[
+	T^{-1} = 1 + \frac{2ma^{2}V_{0}}{\hbar^{2}}
+\]
+Now, consider the result derived in Case I, and suppose we took the limit as \( E \rightarrow V_{0} \). Rewrite \( V_{0} - E \) as \( \hbar^{2}l^{2} / 2m \):
+\[
+	1 + \frac{2mV^{2}_{0}}{4E \hbar^{2}l^{2}}\sinh^{2}\!\left(2la\right) = 1 + \frac{2ma^{2}V_{0}}{\hbar^{2}}\!\left( \frac{V_{0}}{E} \right)\!\left( \frac{\sinh\!\left(2la\right)}{2la} \right)^{2}, \quad E < V_{0}
+\]
+As \( E \rightarrow V_{0}^{-} \), we have \( l \rightarrow 0 \). Using the fact that \( \lim\limits_{x \to 0} \sinh\!\left(x\right) / x = 1 \), taking the limit as \( E \rightarrow V_{0}^{-} \) produces \( T^{-1} \) for the \( E = V_{0} \) case.
+
+\textbf{Case III:} \( E > V_{0} \)
+
+With \( E - V_{0} > 0 \), define \( l \) as 
+\[
+	l \equiv \frac{\sqrt{2m \!\left( E - V_{0} \right)}}{\hbar} 
+\]
+which leaves us with Schr\"odinger equation
+\[
+	\frac{d^2 \psi}{d x^2} = -l^{2}\psi 
+\]
+and correspondingly, general solution
+\[
+	\psi \!\left( x \right) = Ce^{ilx} + De^{-ilx}
+\]
+Apply the boundary conditions to get
+\begin{align*}
+	Ae^{-ika} + Be^{ika} & = \psi \!\left( -a \right) = Ce^{-ila} + De^{ila} \\
+	ik \!\left( Ae^{-ika} - Be^{ika} \right) & = \frac{d \psi}{d x}\!\left( -a \right) = il \!\left( Ce^{-ila} - De^{ila} \right) \\ 
+	Fe^{ika} & = \psi \!\left( a \right) = Ce^{ila} + De^{-ila} \\
+	ikFe^{ika} & = \frac{d \psi}{d x}\!\left( a \right) = il \!\left( Ce^{ila} - De^{-ila} \right)
+\end{align*}
+Similar procedure as in Case I: we attempt to find \( C \), \( D \) in terms of \( F \).
+\[
+	\begin{bmatrix}
+		e^{ila} & e^{-ila} \\
+		ile^{ila} & -ile^{-ila}
+	\end{bmatrix}
+	\begin{bmatrix}
+		C \\
+		D
+	\end{bmatrix}
+	= Fe^{ika}
+	\begin{bmatrix}
+		1 \\
+		ik
+	\end{bmatrix}
+\]
+which is solved by
+\[
+	\begin{bmatrix}
+		C \\
+		D
+	\end{bmatrix}
+	= -\frac{Fe^{ika}}{2il}
+	\begin{bmatrix}
+		-ile^{-ila} & -e^{-ila} \\
+		-ile^{ila} & e^{ila}
+	\end{bmatrix}
+	\begin{bmatrix}
+		1 \\
+		ik
+	\end{bmatrix}
+	= \frac{Fe^{ika}}{2l}
+	\begin{bmatrix}
+		\!\left( l + k \right)e^{-ila} \\
+		\!\left( l - k \right)e^{ila}
+	\end{bmatrix}
+\]
+Then using the \( x = -a \) equations, multiply the \( \psi \) equation by \( ik \) and sum to the \( d \psi / dx \) one to get
+\[
+	2ikAe^{-ika} = i \!\left( k + l \right)Ce^{-ila} + i \!\left( k - l \right)De^{ila} 
+\]
+Cancel the \( i \)'s. Next, we make our substitutions to derive an equation entirely in \( A \) and \( F \):
+\[
+	 2kAe^{-ika} = \frac{Fe^{ika}}{2l}\!\left[ \!\left( k + l \right)^{2}e^{-2ila} - \!\left( k - l \right)^{2}e^{2ila} \right]
+\]
+Now, isolate \( A / F \) and simplify:
+\begin{align*}
+	\frac{A}{F} & = \frac{e^{2ika}}{4kl}\!\left[ \!\left( k + l \right)^{2}e^{-2ila} - \!\left( k - l \right)^{2}e^{2ila} \right] \\
+	 & = \frac{e^{2ika}}{4kl}\!\left[ \!\left( k^{2} + 2kl + l^{2} \right)e^{-2ila} - \!\left( k^{2} - 2kl + l^{2} \right)e^{2ila} \right] \\ 
+	 & = \frac{e^{2ika}}{4kl}\!\left[ -2i \!\left( k^{2} + l^{2} \right)\sin\!\left(2la\right) + 4kl \cos\!\left(2la\right) \right] \\
+	 & = e^{2ika}\!\left[ \cos\!\left(2la\right) - \frac{i \!\left( k^{2} + l^{2} \right)}{2kl}\sin\!\left(2la\right) \right]
+\end{align*}
+Taking the squared modulus:
+\begin{align*}
+	\abs{\frac{A}{F}}^{2} & = \cos^{2}\!\left(2la\right) + \!\left( \frac{k^{2} + l^{2}}{2kl} \right)^{2}\sin^{2}\!\left(2la\right) \\
+			      & = 1 + \!\left[ \!\left( \frac{k^{2} + l^{2}}{2kl} \right)^{2} - 1 \right]\sin^{2}\!\left(2la\right) \\
+			      & = 1 + \!\left( \frac{k^{2} - l^{2}}{2kl} \right)^{2}\sin^{2}\!\left(2la\right)
+\end{align*}
+Recalling that \( k = \sqrt{2mE} / \hbar \) and \( l = \sqrt{2m \!\left( E - V_{0} \right)} / \hbar \), evaluate the parenthetical term as 
+\begin{align*}
+	\!\left( \frac{k^{2} - l^{2}}{2kl} \right)^{2} & = \!\left( \frac{mV_{0}}{\sqrt{4m^{2}E \!\left( E - V_{0} \right)}} \right)^{2} \\
+	 & = \frac{V^{2}_{0}}{4E \!\left( E - V_{0} \right)}
+\end{align*}
+leaving us with inverse transmission
+\[
+	T^{-1} = 1 + \frac{V^{2}_{0}}{4E \!\left( E - V_{0} \right)}\sin^{2}\!\left(\frac{2a}{\hbar}\sqrt{2m \!\left( E - V_{0} \right)}\right) 
+\]
+As a final sanity check, we express \( T^{-1} \) in terms of \( l \), observing that \( E - V_{0} = \hbar^{2}l^{2} / 2m \):
+\[
+	T^{-1} = 1 + \frac{2mV^{2}_{0}}{4E \hbar^{2}l^{2}}\sin^{2}\!\left(2la\right) = 1 + \frac{2ma^{2}V^{2}_{0}}{E \hbar^{2}}\!\left[ \frac{\sin\!\left(2la\right)}{2la} \right]^{2}
+\]
+Knowing that \( \lim\limits_{x \to 0} \sin\!\left(x\right) / x = 1 \), as \( E \rightarrow V_{0}^{+} \), equivalently \( l \rightarrow 0 \), and we conclude
+\[
+	\lim\limits_{E \to V_{0}^{+}} \!\left( 1 + \frac{2ma^{2}V^{2}_{0}}{E \hbar^{2}}\!\left[ \frac{\sin\!\left(2la\right)}{2la} \right]^{2} \right) = 1 + \frac{2ma^{2}V_{0}}{\hbar^{2}} 
+\]
+which is the inverse transmission in the \( E = V_{0} \) case!
+
+\vspace{12pt}
+
+% QUESTION 34
+\qs{2.34}{Consider the ``step'' potential:
+\[
+	V \!\left( x \right) = \begin{cases}
+		0, & x \le 0 \\
+		V_{0}, & x > 0 
+	\end{cases} 
+\]
+\begin{enumerate}[label=(\alph*)]
+	\item Calculate the reflection coefficient, for the case \( E < V_{0} \), and comment on the answer.
+	\item Calculate the reflection coefficient for the case \( E > V_{0} \).
+	\item For a potential such as this, which does not go back to zero to the right of th e barrier, the transmission coefficient is \textit{not} simply \( \abs{F}^{2}/\abs{A}^{2} \) (with  \( A \) the incident amplitude and \( F \) the transmitted amplitude), because the transmitted wave travels at a different \textit{speed}. Show that
+	\[
+		T = \sqrt{\frac{E - V_{0}}{E}}\frac{\abs{F}^{2}}{\abs{A}^{2}} 
+	\]
+	for \( E > V_{0} \). \textit{Hint}: You can figure it out using Equation 2.98, or--more elegantly, but less informatively--from the probability current (Problem 2.19). What is \( T \), for \( E < V_{0} \)?
+\item For \( E > V_{0} \), calculate the transmission coefficient for the step potential, and check that \( T + R = 1 \). 
+\end{enumerate}}
+
+Along \( x \le 0 \), the Schr\"odinger equation reads
+\[
+	
+\]
 
 \end{document}
