@@ -711,6 +711,36 @@ Lastly, since the integrand is even, we can write and compute the probability of
 \newpage
 \subsection{\textsf{2.4 - The Free Particle}}
 
+% QUESTION 19
+\qs{2.19}{Find the probability current, \( J \) (Problem 1.14) for the free particle wave function Equation 2.94. Which direction does the probability current flow?}
+
+The probability current is defined as 
+\[
+	J \!\left( x,t \right) \equiv \frac{i \hbar}{2m}\!\left( \Psi \frac{\partial \Psi^{*}}{\partial x} - \Psi^{*}\frac{\partial \Psi}{\partial x} \right) 
+\]
+For our wave function
+\[
+	\Psi \!\left( x,t \right) = Ae^{i \!\left( kx - \frac{\hbar k^{2}}{2m}t \right)}; \quad \Psi^{*}\!\left( x,t \right) = A^{*}e^{-i \!\left( kx - \frac{\hbar k^{2}}{2m}t \right)} 
+\]
+The derivatives are
+\begin{align*}
+	\frac{\partial \Psi}{\partial x} & = ikAe^{i \!\left( kx - \frac{\hbar k^{2}}{2m}t \right)} \\
+	\frac{\partial \Psi^{*}}{\partial x} & = -ikA^{*}e^{-i \!\left( kx - \frac{\hbar k^{2}}{2m}t \right)}
+\end{align*}
+Then compute
+\[
+	J \!\left( x,t \right) = \frac{i \hbar}{2m}\!\left( -ik \abs{A}^{2} - ik \abs{A}^{2} \right) = \frac{\hbar k}{m}\abs{A}^{2}
+\]
+Observe that from the de Broglie formula
+\[
+	J \!\left( x,t \right) = \frac{\hbar k}{m}\abs{A}^{2} = \frac{p}{m}\abs{\Psi}^{2}
+\]
+where we can see that the probability current in the free particle case is simply \( \abs{\Psi}^{2} \) times the classical momentum divided by mass.
+
+Depending on the sign of \( k \), if \( k > 0 \) then the probability current flows to the right, and to the left if \( k < 0 \).
+
+\vspace{12pt}
+
 % QUESTION 20
 \qs{2.20}{This problem is designed to guide you through a ``proof'' of Plancherel's theorem, by starting with the theory of ordinary Fourier series on a \textit{finite} interval, and allowing that interval to expand to infinity.
 \begin{enumerate}[label=(\alph*)]
@@ -1499,12 +1529,12 @@ which is the inverse transmission in the \( E = V_{0} \) case!
 \begin{enumerate}[label=(\alph*)]
 	\item Calculate the reflection coefficient, for the case \( E < V_{0} \), and comment on the answer.
 	\item Calculate the reflection coefficient for the case \( E > V_{0} \).
-	\item For a potential such as this, which does not go back to zero to the right of th e barrier, the transmission coefficient is \textit{not} simply \( \abs{F}^{2}/\abs{A}^{2} \) (with  \( A \) the incident amplitude and \( F \) the transmitted amplitude), because the transmitted wave travels at a different \textit{speed}. Show that
+	\item For a potential such as this, which does not go back to zero to the right of the barrier, the transmission coefficient is \textit{not} simply \( \abs{F}^{2}/\abs{A}^{2} \) (with  \( A \) the incident amplitude and \( F \) the transmitted amplitude), because the transmitted wave travels at a different \textit{speed}. Show that
 	\[
 		T = \sqrt{\frac{E - V_{0}}{E}}\frac{\abs{F}^{2}}{\abs{A}^{2}} 
 	\]
 	for \( E > V_{0} \). \textit{Hint}: You can figure it out using Equation 2.98, or--more elegantly, but less informatively--from the probability current (Problem 2.19). What is \( T \), for \( E < V_{0} \)?
-\item For \( E > V_{0} \), calculate the transmission coefficient for the step potential, and check that \( T + R = 1 \). 
+	\item For \( E > V_{0} \), calculate the transmission coefficient for the step potential, and check that \( T + R = 1 \). 
 \end{enumerate}}
 
 \begin{enumerate}[label=(\alph*)]
@@ -1547,9 +1577,95 @@ and taking the ratio \( B / A \):
 \]
 along with computing the modulus, we may immediately conclude
 \[
-	\abs{\frac{B}{A}}^{2} = \frac{k^{2} + l^{2}}{k^{2} + l^{2}} = 1 
+	R = \abs{\frac{B}{A}}^{2} = \frac{k^{2} + l^{2}}{k^{2} + l^{2}} = 1 
 \]
 which is a remarkable result: it is \textit{guaranteed} that we have total reflection.
-	\item 
-\end{enumerate}
+	\item With \( E > V_{0} \), for \( x \le 0 \), \( V \!\left( x \right) = 0 \) and the Schr\"odinger equation along with its general solution remains the same as in part (a):
+	\[
+		\psi \!\left( x \right) = Ae^{ikx} + Be^{-ikx} 
+	\]
+	Along \( x > 0 \), \( V \!\left( x \right) = V_{0} \) and with the premise that \( E > V_{0} \), derive
+	\[
+		-\frac{\hbar^{2}}{2m}\frac{d^2 \psi}{d x^2} + V_{0}\psi = E \psi \quad \implies \quad \frac{d^2 \psi}{d x^2} = -l^{2}\psi 
+	\]
+	where \( l \equiv \sqrt{2m \!\left( E - V_{0} \right)} / \hbar \); our Schr\"odinger equation has solution
+	\[
+		\psi \!\left( x \right) = Ce^{ilx} + De^{-ilx} 
+	\]
+	In neither of the \( x \le 0 \) or \( x > 0 \) cases do the terms blow up, so we cannot drop any terms from examining the extremes of \( x \). However, we \textit{do} consider the fact that we only have scattering originating from the \textit{left}. The term \( De^{-ilx} \) describes a wave propagating from the right to the left, which does not physically exist in our scenario, enabling us to conclude \( D = 0 \). 
+
+	This is consistent with having a system of equations in two equations (\( \psi \) and \( d \psi / dx \)) two unknowns: in this case, \( B/A \) and \( C \). 
+
+	We proceed with applying the boundary conditions:
+	\begin{align*}
+		A + B & = \psi \!\left( 0 \right) = C \\
+		ik \!\left( A - B \right) & = \frac{d \psi}{d x}\!\left( 0 \right) = ilC
+	\end{align*}
+	Cancel the imaginary factor in the second equation, multiply by \( -l \) in the first, and sum the two to produce
+	\[
+		\!\left( k - l \right)A - \!\left( k + l \right)B = 0 \quad \implies \quad R = \abs{\frac{B}{A}}^{2} = \!\left( \frac{k - l}{k + l} \right)^{2}
+	\]
+	where we evaluate in terms of the original quantities:
+	\begin{align*}
+		\!\left( \frac{k - l}{k + l} \right)^{2} & = \!\left[ \!\left( \frac{\sqrt{E} - \sqrt{E - V_{0}}}{\sqrt{E} + \sqrt{E - V_{0}}} \right)\!\left( \frac{\sqrt{E} - \sqrt{E - V_{0}}}{\sqrt{E} - \sqrt{E - V_{0}}} \right) \right]^{2} \\
+		 & = \frac{\!\left( \sqrt{E} - \sqrt{E - V_{0}} \right)^{4}}{V^{2}_{0}}
+	\end{align*}
+	How does the reflection coefficient behave in the limits as \( V_{0} \rightarrow 0 \), \( E \rightarrow V_{0}^{+} \), and \( E \gg V_{0} \)? Compute
+	\begin{align*}
+		\lim\limits_{V_{0} \to 0}\frac{\sqrt{E} - \sqrt{E - V_{0}}}{\sqrt{E} + \sqrt{E - V_{0}}} & = 0 \\
+		\lim\limits_{E \to V_{0}^{+}}\frac{\sqrt{E} - \sqrt{E - V_{0}}}{\sqrt{E} + \sqrt{E - V_{0}}} & = 1 \\ 
+		\lim\limits_{E \rightarrow \infty}\frac{\sqrt{E} - \sqrt{E - V_{0}}}{\sqrt{E} + \sqrt{E - V_{0}}} & = 0
+	\end{align*}
+	The middle result is particularly strange: as \( E \) approaches \( V_{0} \) from the right, the probability of reflection approaches certainty!
+	\item Taking Griffiths' first hint, we should reason through why it is a hint to begin with. The key insight is that, excluding the center \( x = 0 \), the particle behaves as a free particle as the potential \( V \!\left( x \right) \) is unchanging within each region. As such, one reasonable question we can ask is what the quantum velocity
+	\[
+		v_{\text{quantum}} = \frac{\hbar k}{2m} 
+	\]
+	is for both regions (in the \( E > V_{0} \) case):
+	\begin{align*}
+		v_{q, x \le 0} & = \frac{\hbar k}{2m} = \sqrt{\frac{E}{2m}} \\
+		v_{q, x > 0} & = \frac{\hbar l}{2m} = \sqrt{\frac{E - V_{0}}{2m}}
+	\end{align*}
+	Physically, we see that the quantum velocity slows down in the \( x > 0 \) region, the extent to which determined by \( V_{0} \). Immediately, we can see that
+	\[
+		\frac{v_{q,x > 0}}{v_{q,x \le 0}} = \sqrt{\frac{E - V_{0}}{E}} 
+	\]
+	is our desired factor. But why multiply by \( \abs{F/A}^{2} \) to get the transmission probability? 
+
+	Some conceptual discussion: consider the probability density \( \abs{\psi}^{2} \). One of its uses is to compute the probability that we find the particle in a particular region by integrating over it. In this situation however, the particle propagates at \textit{different} speeds over \( x \le 0 \) and \( x > 0 \); it is not unreasonable to hypothesize that that affects the \textbf{probability current}, or the particle ``flux.''
+
+	From our result in 2.19, the probability current for a free particle is
+	\[
+		J \!\left( x,t \right) = \frac{p}{m}\abs{\Psi}^{2} = v \abs{\Psi}^{2}
+	\]
+	where we take \( p \) to be 
+	\[
+		p = \begin{cases}
+			\hbar k, & x \le 0 \\
+			\hbar l, & x > 0 
+		\end{cases} 
+	\]
+	Note that whether we take \( v \) to be in classical or quantum terms is immaterial in taking our ratio, as the factor of 2 will cancel either way. The justification for multiplying the square root factor with \( \abs{F/A}^{2} \), then, is that we are in effect taking a \textbf{ratio} of the probability currents of the transmitted and incident wave functions in each region:
+	\[
+		T = \frac{J_{\text{trans}}}{J_{\text{inc}}} 
+	\]
+	And in fact, this is what we have been doing the whole time by taking the ratio of the wave function amplitudes across the junction; in the delta potential case, \( v \) is the same in either region, so that canceled out to only equal \( \abs{F/A}^{2} \). Thus \textit{our} ratio is
+	\[
+		T = \frac{v_{q,x > 0}}{v_{q,x \le 0}}\frac{\abs{\Psi_{\text{trans}}}^{2}}{\abs{\Psi_{\text{inc}}}^{2}} = \sqrt{\frac{E - V_{0}}{E}}\abs{\frac{C}{A}}^{2}
+	\]
+
+	For \( E < V_{0} \), since the wave function in the \( x > 0 \) region 
+	\[
+		\psi \!\left( x \right) = De^{-lx} 
+	\]
+	differs from the form we computed in problem 2.19, we freshly recompute the derivatives and \( J \!\left( x,t \right) \) as 
+	going back to our boundary conditions
+	\begin{align*}
+		A + B & = \psi \!\left( 0 \right) = D \\
+		ik \!\left( A - B \right) & = \frac{d \psi}{d x}\!\left( 0 \right) = -lD 
+	\end{align*}
+	Multiply the top equation by \( ik \) and sum to derive
+	\[
+		2ikA = \!\left( ik - l \right)D \quad \implies \quad \abs{\frac{D}{A}}^{2} = \frac{4k^{2}}{k^{2} + l^{2}} 
+	\]
 \end{document}
