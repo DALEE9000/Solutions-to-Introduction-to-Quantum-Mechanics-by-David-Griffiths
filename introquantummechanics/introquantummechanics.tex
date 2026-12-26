@@ -263,7 +263,7 @@ In this case, \( x \) is not parameterized by \( t \), so \( \partial x / \parti
 \]
 which merely returns us to the middle part of Equation 1.29. On this alone, we would not be able to conclude that the last term is zero, and as such, we cannot conclude \( d \braket{x} / dt = 0 \).
 
-\newpage
+\vspace{12pt}
 
 % QUESTION 7
 \qs{1.7}{Calculate \( d \braket{p} / dt \). \textit{Answer}:
@@ -477,7 +477,6 @@ where \( A \) and \( a \) are positive real constants.
 	\end{align*}
 \end{enumerate}
 
-\newpage
 % QUESTION 12
 \qs{1.12}{We consider the same device as the previous problem, but this time we are interested in the \( x \)-coordinate of the needle point -- that is, the ``shadow,'' or ``projection,'' of the needle on the horizontal line.
 \begin{enumerate}[label=(\alph*)]
@@ -550,7 +549,6 @@ For fun, I ran a Monte Carlo simulation of Buffon's needle experiment, demonstra
 \includegraphics[width=1.0\textwidth]{../chap1/chap1ex1.13_sim.pdf}
 \end{center}
 
-\newpage
 % QUESTION 14
 \qs{1.14}{Let \( P_{ab}\!\left( t \right) \) be the probability of finding a particle in the range \( \!\left( a < x < b \right) \), at time \( t \).
 \begin{enumerate}[label=(\alph*)]
@@ -595,7 +593,6 @@ For fun, I ran a Monte Carlo simulation of Buffon's needle experiment, demonstra
 	which physically indicates to us that the wave function is ``stationary'' and \( \abs{\Psi \!\left( x,t \right)}^{2} \) is unchanged for any value of \( x \).
 \end{enumerate}
 
-\newpage
 % QUESTION 15
 \qs{1.15}{Suppose you wanted to describe an \textbf{unstable particle}, that spontaneously disintegrates with a ``lifetime'' \( \tau \). In that case the total probability of finding the particle somewhere should \textit{not} be constant, but should decrease at (say) an exponential rate:
 \[
@@ -663,7 +660,7 @@ By Leibniz's rule,
 \end{align*}
 which vanishes because \( \Psi_{2},\Psi_{1}^{*} \rightarrow 0 \) and \( \abs{\partial \Psi_{2} / \partial x}, \abs{\partial \Psi^{*}_{1} / \partial x} < M \) for some constant \( M \) as \( x \rightarrow \pm \infty \). Note that since \( V \) is real, the potential terms cancel.
 
-\vspace{12pt}
+\newpage
 
 % QUESTION 17
 \qs{1.17}{A particle is represented (at time \( t = 0 \)) by the wave function
@@ -734,6 +731,8 @@ which vanishes because \( \Psi_{2},\Psi_{1}^{*} \rightarrow 0 \) and \( \abs{\pa
 	\]
 	which is consistent with the uncertainty principle.
 \end{enumerate}
+
+\newpage
 
 % QUESTION 18
 \qs{1.18}{In general, quantum mechanics is relevant when the de Broglie wavelength of the particle in question \( \!\left( h / p \right) \) is greater than the characteristic size of the system \( \!\left( d \right) \). In thermal equilibrium at (Kelvin) temperature \( T \), the average kinetic energy of a particle is
@@ -843,7 +842,6 @@ The purpose of this problem is to anticipate which systems will have to be treat
 	\end{proof}
 \end{enumerate}
 
-\newpage
 % QUESTION 2
 \qs{2.2}{Show that \( E \) must exceed the minimum value of \( V \!\left( x \right) \), for every normalizable solution to the time-independent Schr\"odinger equation. What is the classical analog to this statement? \textit{Hint}: Rewrite Equation 2.5 in the form
 \[
@@ -1015,7 +1013,6 @@ where the state \( n = 1 \) comes closest to the uncertainty limit, namely
 	\frac{\hbar}{2}\sqrt{\frac{\pi^{2} - 6}{3}} \approx 1.14 \cdot \frac{\hbar}{2} 
 \]
 
-\newpage
 % QUESTION 2.5
 \qs{2.5}{A particle in the infinite square well has as its initial wave function an even mixture of the first two stationary states:
 \[
@@ -1512,7 +1509,7 @@ where we can see that the probability current in the free particle case is simpl
 
 Depending on the sign of \( k \), if \( k > 0 \) then the probability current flows to the right, and to the left if \( k < 0 \).
 
-\vspace{12pt}
+\newpage
 
 % QUESTION 20
 \qs{2.20}{This problem is designed to guide you through a ``proof'' of Plancherel's theorem, by starting with the theory of ordinary Fourier series on a \textit{finite} interval, and allowing that interval to expand to infinity.
@@ -2033,7 +2030,7 @@ Physically, we can concretely express \( z_{0} \) in terms of \( a \) and \( V_{
 \]
 where the right-hand side is the ground state of the infinite well of width \( 2a \)! This is some wonderful insight! For the even wave function, irrespective of how small \( V_{0} \) is, we indeed only mandate \( V_{0} > 0 \) to have \textit{any} bound state. In the case of the odd wave function, however, we have the stricter requirement that \( V_{0} \) be deeper than the ground-state energy of an infinite well of width \( 2a \) to have at least one bound state.
 
-\vspace{12pt}
+\newpage
 % QUESTION 2.33
 \qs{2.33}{Determine the transmission coefficient for a rectangular \textit{barrier} (same as Equation 2.145, only with \( V \!\left( x \right) = +V_{0} > 0 \) in the region \( -a < x < a \)). Treat separately the three cases \( E < V_{0} \), \( E = V_{0} \), and \( E > V_{0} \) (note that the wave function inside the barrier is different in the three cases). \textit{Partial answer:} For \( E < V_{0} \),
 \[
@@ -2403,7 +2400,7 @@ which is a remarkable result: it is \textit{guaranteed} that we have total refle
 	\[
 		\frac{v_{q,x > 0}}{v_{q,x \le 0}} = \sqrt{\frac{E - V_{0}}{E}} 
 	\]
-	is our desired factor. But why multiply by \( \abs{F/A}^{2} \) to get the transmission probability? 
+	is our desired factor. But why multiply by \( \abs{F/A}^{2} \) (note that \( F = C \) in our case) to get the transmission probability? 
 
 	Some conceptual discussion: consider the probability density \( \abs{\psi}^{2} \). One of its uses is to compute the probability that we find the particle in a particular region by integrating over it. In this situation however, the particle propagates at \textit{different} speeds over \( x \le 0 \) and \( x > 0 \); it is not unreasonable to hypothesize that that affects the \textbf{probability current}, or the particle ``flux.''
 
@@ -2431,15 +2428,33 @@ which is a remarkable result: it is \textit{guaranteed} that we have total refle
 	\[
 		\psi \!\left( x \right) = De^{-lx} 
 	\]
-	differs from the form we computed in problem 2.19, we freshly recompute the derivatives and \( J \!\left( x,t \right) \) as 
-	going back to our boundary conditions
+	differs from the form we computed in problem 2.19\footnote{I believe we call this wave function  the evanescent wave in the classically forbidden region.}, we freshly recompute the derivatives and \( J_{\text{trans}} \) as 
 	\begin{align*}
-		A + B & = \psi \!\left( 0 \right) = D \\
-		ik \!\left( A - B \right) & = \frac{d \psi}{d x}\!\left( 0 \right) = -lD 
+		\frac{\partial \psi}{\partial x} & = -lDe^{-lx} \\
+		\frac{\partial \psi^{*}}{\partial x} & = -lD^{*}e^{-lx} \\
+		J_{\text{trans}} & = \frac{i \hbar}{2m}\!\left( -l \abs{D}^{2}e^{-2lx} + l \abs{D}^{2}e^{-2lx} \right) \\
+				       & = 0
 	\end{align*}
-	Multiply the top equation by \( ik \) and sum to derives
+	from which we can immediately conclude that \( T = 0 \). Since we computed \( R = 1 \), this agrees with the constraint that \( R + T = 1 \).
+	\item Returning to the boundary conditions for the \( E > V_{0} \) case:
+	\begin{align*}
+		A + B & = \psi \!\left( 0 \right) = C \\
+		ik \!\left( A - B \right) & = \frac{d \psi}{d x}\!\left( 0 \right) = ilC
+	\end{align*}
+	This time, cancel the \( i \)'s in the second equation, multiply the first by \( k \), and sum to find
 	\[
-		2ikA = \!\left( ik - l \right)D \quad \implies \quad \abs{\frac{D}{A}}^{2} = \frac{4k^{2}}{k^{2} + l^{2}} 
+		2kA = \!\left( k + l \right)C \quad \implies \quad \abs{\frac{C}{A}}^{2} = \!\left( \frac{2k}{k + l} \right)^{2}
 	\]
+	And recalling that \( k = \sqrt{2mE} / \hbar \) and \( l = \sqrt{2m \!\left( E - V_{0} \right)} / \hbar \), conclude
+	\begin{align*}
+		T = \sqrt{\frac{E - V_{0}}{E}}\abs{\frac{C}{A}}^{2} & = \frac{l}{k}\!\left( \frac{2k}{k + l} \right)^{2} \\
+								    & = \frac{4kl}{\!\left( k + l \right)^{2}} \\
+								    & = \frac{4 \sqrt{E \!\left( E - V_{0} \right)}}{\!\left( \sqrt{E} + \sqrt{E - V_{0}} \right)^{2}}
+	\end{align*}
+	We express \( T \) in terms of \( E \) and \( V_{0} \), but it is cleaner to verify that \( R + T = 1 \) by looking at \( T \) and \( R \) in terms of \( k \) and \( l \):
+	\[
+		R + T = \!\left( \frac{k - l}{k + l} \right)^{2} + \frac{4kl}{\!\left( k + l \right)^{2}} = \frac{k^{2} - 2kl + l^{2}}{\!\left( k + l \right)^{2}} + \frac{4kl}{\!\left( k + l \right)^{2}} = \!\left( \frac{k + l}{k + l} \right)^{2} = 1 
+	\]
+\end{enumerate}
 
 \end{document}
