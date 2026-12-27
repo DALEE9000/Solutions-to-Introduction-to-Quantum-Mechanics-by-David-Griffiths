@@ -1684,4 +1684,73 @@ which is a remarkable result: it is \textit{guaranteed} that we have total refle
 		R + T = \!\left( \frac{k - l}{k + l} \right)^{2} + \frac{4kl}{\!\left( k + l \right)^{2}} = \frac{k^{2} - 2kl + l^{2}}{\!\left( k + l \right)^{2}} + \frac{4kl}{\!\left( k + l \right)^{2}} = \!\left( \frac{k + l}{k + l} \right)^{2} = 1 
 	\]
 \end{enumerate}
+
+% QUESTION 35
+\qs{2.35}{A particle of mass \( m \) and kinetic energy \( E > 0 \) approaches abrupt potential drop \( V_{0} \) (Figure 2.20).
+\begin{enumerate}[label=(\alph*)]
+	\item What is the probability it will ``reflect'' back, if \( E = V_{0} / 3 \)? \textit{Hint}: This is just like Problem 2.34, except that the step now goes \textit{down}, instead of up. 
+	\begin{center}
+	\begin{tikzpicture}[
+		>=Stealth,
+		axis/.style={->, thick},
+		potential/.style={deepblue, very thick, line join=round},
+		car/.style={thick, line join=round, fill=white},
+		every node/.style={font=\small}
+	]
+		% key points of the potential: ledge at V = 0, floor at V = -V_0
+		\coordinate (O) at (0,0);
+		\coordinate (L) at (-4,0);
+		\coordinate (D) at (0,-2);
+		\coordinate (R) at (4,-2);
+
+		% axes
+		\draw[axis] (-4.3,0) -- (4.5,0) node[below] {$x$};
+		\draw[axis] (0,-2.7) -- (0,1.8) node[left] {$V\!\left( x \right)$};
+
+		% the "cliff": V = 0 for x < 0, V = -V_0 for x > 0
+		\draw[potential] (L) -- (O) -- (D) -- (R);
+		\node[left] at (D) {$-V_{0}$};
+
+		% the car sitting on the ledge, to the left of the drop
+		\begin{scope}[shift={(-2.3,0)}]
+			\draw[car] (-0.55,0.6) -- (-0.3,0.95) -- (0.3,0.95) -- (0.55,0.6) -- cycle;
+			\draw[car, rounded corners=2pt] (-0.85,0.2) rectangle (0.85,0.6);
+			\draw[car] (-0.45,0.18) circle (0.18);
+			\draw[car] (0.45,0.18) circle (0.18);
+		\end{scope}
+	\end{tikzpicture}
+
+	% caption, typed by hand so it keeps the book's figure number
+	\smallskip
+	{\small \textbf{Figure 2.20:} Scattering from a ``cliff'' (Problem 2.35).}
+	\end{center}
+	\item I drew the figure so as to make you think of a car approaching a cliff, but obviously the probability of ``bouncing back'' from the edge of a cliff is \textit{far} smaller than what you got in (a) -- unless you're Bugs Bunny. Explain why this potential does \textit{not} correctly represent a cliff. \textit{Hint}: In Figure 2.20 the potential energy of the car drops \textit{discontinuously} to \( -V_{0} \), as it passes \( x = 0 \); would this be true for a falling car?
+	\item When a free neutron enters a nucleus, it experiences a sudden drop in potential energy, from \( V = 0 \) outside to around \( -12 \) MeV (million electron volts) inside. Suppose a neutron, emitted with kinetic energy \( 4 \) MeV by a fission event, strikes such a nucleus. What is the probability it will be absorbed, thereby initiating another fission? \textit{Hint}: You calculated the probability of \textit{reflection} in part (a); use \( T = 1 - R \) to get the probability of transmission through the surface.
+\end{enumerate}}
+
+\begin{enumerate}[label=(\alph*)]
+	\item Consider the reflection probability derived in part (b) of problem 2.34:
+	\[
+		R = \abs{\frac{B}{A}}^{2} = \!\left( \frac{\sqrt{E} - \sqrt{E - V_{0}}}{\sqrt{E} + \sqrt{E - V_{0}}} \right)^{2} 
+	\]
+	Rewriting \( V_{0} \rightarrow -V_{0} \) and substituing \( E = V_{0} / 3 \), we get
+	\[
+		R = \!\left( \frac{\sqrt{V_{0} / 3} - \sqrt{4V_{0} / 3}}{\sqrt{V_{0} / 3} + \sqrt{4V_{0} / 3}} \right)^{2} = \!\left( -\frac{\sqrt{V_{0} / 3}}{3 \sqrt{V_{0} / 3}} \right)^{2} = \frac{1}{9} 
+	\]
+	For the limiting cases, when \( V_{0} \rightarrow 0 \), \( R \rightarrow 0 \) (as we are left with \( \sqrt{E} - \sqrt{E} \) in the numerator); when \( E \rightarrow 0 \) for any fixed \( V_{0} \), \( R \rightarrow 1 \). Physically, this second limit is quite strange: a particle with low energy is reflected at the drop.
+	\item At classical scales\footnote{Time for some enrichment (see what I did there?). To be concrete, we would need to compare the de Broglie wavelengths (\( \lambda = h / p \)) of objects at classical and quantum scales. According to Claude Opus 5.6, most cars in the United States have an average mass of \( 1500 \) kg, and suppose it travels at \( 30 \) m/s. From these facts we have \( \lambda \approx 10^{-38} \) m. A neutron at \( 4 \) MeV, using \( p = \sqrt{2mE} \), has \( \lambda \approx 14 \) fm or \( 1.4 \cdot 10^{-14} \) m. From our work in Problem 1.18, we need to examine if the de Broglie wavelength exceeds that of the \textbf{characteristic size} of the system \( d \). We resort to empirical findings: if we can \textit{very crudely} imagine a nucleus as having a ``skin,'' that barrier has a thickness of \( d \approx 1 \) fm. 
+
+		In the case of the car, we can compare the order of magnitude between its kinetic and potential energies -- set them equal. For the potential energy \( mgd \) to be on par with its kinetic energy \( \!\left( 1/2 \right)mv^{2} \), we have \( mgd = \!\left( 1/2 \right)mv^{2} \) implies \( d = v^{2} / 2g \); for \( v = 30 \) m/s, we get \( d \approx 46 \) m.
+
+		Since \( \lambda_{\text{neutron}} \gg d_{\text{neutron}} \) and \( \lambda_{\text{car}} \ll d_{\text{car}} \), only the neutron is at quantum mechanical scale.
+
+	Finishing off this long aside, observe that as \( E \rightarrow 0 \), \( \lambda \rightarrow \infty \), solving our earlier mystery behind the certain reflection of the low-energy particle.}, where potential energy is given by \( V = mgy \), the car does not experience an instantaneous drop in potential energy. It must fall a distance first before, assuming conservation of total energy, its potential energy is fully converted to kinetic energy. As such, the discontinuous drop in potential energy to \( -V_{0} \) does not apply to the falling car.
+	\item Using our formula for \( R \), compute
+	\[
+		R = \abs{\frac{B}{A}}^{2} = \!\left( \frac{\sqrt{E} - \sqrt{E - V_{0}}}{\sqrt{E} + \sqrt{E - V_{0}}} \right)^{2} = \!\left( \frac{\sqrt{4} - \sqrt{4 + 12}}{\sqrt{4} + \sqrt{4 + 12}} \right)^{2} = \!\left( \frac{2 - 4}{2 + 4} \right)^{2} = \frac{1}{9}
+	\]
+	Now, use the fact that \( T = 1 - R \) to conclude that \( T = 8/9 \).
+\end{enumerate}
+
+\subsection{\textsf{Further Problems for Chapter 2}}
 \end{document}
