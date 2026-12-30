@@ -1829,4 +1829,79 @@ which is a remarkable result: it is \textit{guaranteed} that we have total refle
 
 \newpage
 \subsection{\textsf{Further Problems for Chapter 2}}
+% QUESTION 42
+\qs{2.42}{Find the allowed energies of the \textit{half} harmonic oscillator
+\[
+	V \!\left( x \right) = \begin{cases}
+		\!\left( 1/2 \right)m \omega^{2}x^{2}, & x > 0 \\
+		\infty, & x < 0 
+	\end{cases}
+\]
+(This represents, for example, a spring that can be stretched, but not compressed.) \textit{Hint}: This requires some careful thought, but very little actual computation.}
+
+Our first intuition is that since we must have \( \psi = 0 \) over \( x < 0 \), the boundary condition at the junction is
+\[
+	\psi \!\left( 0 \right) = 0 
+\]
+Now, on \( x > 0 \), \( \psi \) must satisfy
+\[
+	\frac{1}{2m}\!\left[ p^{2} + \!\left( m \omega x \right)^{2} \right]\psi = E \psi
+\]
+In the case of the ordinary quantum harmonic oscillator, as \( V \!\left( x \right) = \!\left( 1/2 \right)m\!\left( \omega x \right)^{2} \) is even, \( \psi \) can be decomposed into even and odd components with energies \( E_{n} = \!\left( n + 1/2 \right)\hbar \omega \), per Section 2.3.2 and the parity structure of Hermite polynomials. In particular, we know for \textit{every} odd solution,
+\[
+	\psi_{\text{odd}}\!\left( 0 \right) = 0 
+\]
+which means that for \textit{our} special case of the half-oscillator, only the \textbf{odd} solutions survive, while the even ones drop from our boundary condition. Thus the acceptable energies are
+\[
+	E_{2k + 1} = \!\left[ \!\left( 2k + 1 \right) + \frac{1}{2} \right]\hbar \omega = \!\left( 2k + \frac{3}{2} \right)\hbar \omega, \quad k \in \mathbb{N} \cup \!\left\{ 0 \right\}
+\]
+which makes the lowest energy possible \( \!\left( 3/2 \right)\hbar \omega \), higher than in the full oscillator in which \( \hbar \omega / 2 \) was the lowest.
+
+\textbf{Sketch}: To further prove that the odd solutions \textit{exhaustively} comprise the solution space, consider any half-oscillator solution \( \psi \) on \( x > 0 \) with \( \psi \!\left( 0 \right) = 0 \). Since the ordinary oscillator potential is even, we can take the odd extension over \( x < 0 \) with \( \tilde{\psi} \!\left( -x \right) = -\psi \!\left( x \right) \). This must satisfy Schr\"odinger's equation for all \( \mathbb{R} \); we can verify that \( d^{2} \!\left( -\psi \!\left( -x \right) \right) / dx^{2} = -\psi''\!\left( -x \right) \), and \( x^{2}\psi \) must be odd since \( x^{2} \) is even. Next, we must ascertain that \( \tilde{\psi} \) and \( \tilde{\psi}' \) are continuous at \( x = 0 \). As \( x \rightarrow 0^{+} \), \( \tilde{\psi} \rightarrow \psi \!\left( 0 \right) \), and as \( x \rightarrow 0^{-} \), \( \tilde{\psi} \rightarrow -\psi \!\left( 0 \right) \); these agree by the boundary condition \( \psi \!\left( 0 \right) = 0 \). For the derivative, \( d \!\left( -\psi \!\left( -x \right) \right) / dx = \psi'\!\left( -x \right) \), so \( \tilde{\psi}' \rightarrow \psi'\!\left( 0 \right) \) from both sides. Thus we have continuity in \( \tilde{\psi} \) and \( \tilde{\psi}' \).
+
+Then conclude \( \tilde{\psi} \) must be the normalizable solution to the full quantum harmonic oscillator, with energy \( E = E_{n} \) for some non-negative integer \( n \), where \( n = 2k + 1 \) since \( \tilde{\psi} \) is odd, by the same argument above.
+
+\newpage
+
+% QUESTION 45
+\qs{2.45}{If two (or more) distinct\footnote{If two solutions differ only by a multiplicative constant (so that, once normalized, they differ only by a phase factor \( e^{i \phi} \), they represent the same physical state, and in this sense they are \textit{not} distinct solutions. Technically, by ``distinct'' I mean ``linearly independent.''} solutions to the (time-independent) Schr\"odinger equation have the same energy \( E \), these states are said to be \textbf{degenerate}. For example, the free particle states are doubly degenerate--one solution representing motion to the right, and the other motion to the left. But we have never encountered \textit{normalizable} degenerate solutions, and this is no accident. Prove the following theorem: \textit{In one dimension\footnote{In higher dimensions such degeneracy is very common, as we shall see in Chapter 4. Assume that the potential does not consist of isolated pieces separated by regions where \( V = \infty \)--two isolated infinite square wells, for instance, would give rise to degenerate bound states, for which the particle is either in the one or in the other.} there are no degenerate bound states.} \textit{Hint:} Suppose there are \textit{two} solutions, \( \psi_{1} \) and \( \psi_{2} \), with the same energy \( E \). Multiply the Schr\"odinger equation for \( \psi_{1} \) by \( \psi_{2} \), and the Schr\"odinger equation for \( \psi_{2} \) by \( \psi_{1} \), and subtract, to show that \( \!\left( \psi_{2} \, d\psi_{1}/dx - \psi_{1} \, d\psi_{2}/dx \right) \) is a constant. Use the fact that for normalizable solutions \( \psi \rightarrow 0 \) at \( \pm\infty \) to demonstrate that this constant is in fact zero. Conclude that \( \psi_{2} \) is a multiple of \( \psi_{1} \), and hence that the two solutions are not distinct.}
+
+\begin{proof}[Proof]
+Consider \( \hat{H} \psi_{1} = E \psi_{1} \) and \( \hat{H} \psi_{2} = E \psi_{2} \), where \( \psi_{1} \) and \( \psi_{2} \) are linearly independent solutions that each correspond to a bound state. Using the hint, we have
+\begin{align*}
+	-\frac{\hbar^{2}}{2m}\frac{d^2 \psi_{1}}{d x^2}\psi_{2} & = -\frac{\hbar^{2}}{2m}\!\left( \frac{d }{d x}\!\left[ \psi_{2}\frac{d \psi_{1}}{d x} \right] - \frac{d \psi_{1}}{d x}\frac{d \psi_{2}}{d x} \right) = \!\left( E - V \right)\psi_{1}\psi_{2} \\
+    	-\frac{\hbar^{2}}{2m}\frac{d^2 \psi_{2}}{d x^2}\psi_{1} & = -\frac{\hbar^{2}}{2m}\!\left( \frac{d }{d x}\!\left[ \psi_{1}\frac{d \psi_{2}}{d x} \right] - \frac{d \psi_{1}}{d x}\frac{d \psi_{2}}{d x} \right) = \!\left( E - V \right)\psi_{2}\psi_{1}
+\end{align*}
+Subtracting the second from the first and simplifying yields
+\[
+	\frac{d }{d x}\!\left[ \psi_{2}\frac{d \psi_{1}}{d x} - \psi_{1}\frac{d \psi_{2}}{d x} \right] = 0 
+\]
+from which we can conclude for some constant \( c \)
+\[
+	\psi_{2}\frac{d \psi_{1}}{d x} - \psi_{1}\frac{d \psi_{2}}{d x} = c 
+\]
+Now, bound states imply normalizability, so for either \( x \rightarrow \pm \infty \), we must have \( \psi_{1}, \psi_{2} \rightarrow 0 \). It remains to be proven if \( \psi_{1}\psi'_{2} \) and \( \psi_{2}\psi'_{1} \) also tend to zero. In the limit, \( V - E > 0 \) by definition of the bound state; using the insight from Problem 2.2:
+\[
+	\frac{\hbar^{2}}{2m}\frac{d^2 \psi}{d x^2} = \!\left( V - E \right)\psi 
+\]
+we see that \( \psi'' \) and \( \psi \) have the same sign. Taking the right tail to be positive, then \( \psi'' \) is also positive, implying that \( \psi' \) strictly increases. Suppose that \( \psi'\!\left( a \right) \ge 0 \) for some \( x = a \). Then if \( \psi > 0 \), it is impossible for \( \lim\limits_{x \to +\infty} \psi = 0 \) for \( x > a \). Ergo, we have \( \psi' < 0 \). We can similarly show that \( \psi' > 0 \) for the left tail by switching the inequalities and signs. Since \( \psi' \) is also increasing, then that means \( \psi' > L \) for some \( L < 0 \) -- establishing boundedness -- and \( \psi_{1}\psi'_{2}, \psi_{2}\psi'_{1} \rightarrow 0 \).
+
+This forces \( c = \lim\limits_{x \to \pm \infty} \!\left( \psi_{2}\psi'_{1} - \psi_{1}\psi'_{2} \right) = 0 \). Recall from linear algebra that the form that \( \psi_{2}\psi'_{1} - \psi_{1}\psi'_{2} \) takes is the Wronskian (here, its negative). Given that the Wronskian is identically zero everywhere and \( \psi_{1} \) and \( \psi_{2} \) solve the same linear equation, we can conclude that \( \psi_{1} \) and \( \psi_{2} \) are in fact linearly dependent, contradicting our premise.
+\end{proof}
+
+\newpage
+
+% QUESTION 46
+\qs{2.46}{Imagine a bead of mass \( m \) that slides frictionlessly around a circular wire ring of circumference \( L \). (This is just like a free particle, except that \( \psi \!\left( x + L \right) = \psi \!\left( x \right) \).) Find the stationary states (with appropriate normalization) and the corresponding allowed energies. Note that there are \textit{two} independent solutions for each energy \( E_{n} \)--corresponding to clockwise and counter-clockwise circulation; call them \( \psi_{n}^{+}\!\left( x \right) \) and \( \psi_{n}^{-}\!\left( x \right) \). How do you account for this degeneracy, in view of the theorem in Problem 2.45 (why does the theorem fail, in this case)?}
+
+Analogous to the free particle case, we take \( V = 0 \). We have Schr\"odinger equation
+\[
+	-\frac{\hbar^{2}}{2m}\frac{d^2 \psi}{d x^2} = E \psi \quad \implies \quad \frac{d^2 \psi}{d x^2} = -k^{2} \psi 
+\]
+where \( k = \sqrt{2mE} / \hbar \). Then
+\[
+	\psi \!\left( x \right) = Ae^{ikx} + Be^{-ikx} 
+\]
+
+
 \end{document}
