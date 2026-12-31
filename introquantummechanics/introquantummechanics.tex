@@ -2713,5 +2713,65 @@ which is not zero for \( n \neq 0 \). In the case where \( n = 0 \), we have
 \]
 meaning that the ground state is non-degenerate (the two independent solutions collapse into the same solution), while higher energy states are doubly degenerate.
 
+\vspace{12pt}
+
+% QUESTION 47
+\qs{2.47}{\textit{Attention}: This is a \textit{strictly qualitative} problem--no calculations allowed! Consider the ``double square well'' potential (Figure 2.21). Suppose the depth \( V_{0} \) and the width \( a \) are fixed, and large enough so that several bound states occur.
+	\begin{center}
+	\begin{tikzpicture}[
+		>=Stealth,
+		axis/.style={->, thick},
+		potential/.style={deepblue, very thick, line join=round},
+		width brace/.style={decorate, decoration={brace, amplitude=4pt}, semithick},
+		every node/.style={font=\small}
+	]
+		% dimensions: well width a, barrier width b, well depth V_0
+		\def\a{2.4}
+		\def\b{1.0}
+		\def\Vo{2.2}
+
+		% key points of the potential: wells on either side of a central barrier of width b
+		\coordinate (L1) at ({-\b/2-\a},0);
+		\coordinate (L2) at ({-\b/2},0);
+		\coordinate (R1) at ({\b/2},0);
+		\coordinate (R2) at ({\b/2+\a},0);
+
+		% axes
+		\draw[axis] (-4.6,0) -- (4.9,0) node[below] {$x$};
+		\draw[axis] (0,{-\Vo-0.7}) -- (0,2.4) node[right] {$V\!\left( x \right)$};
+
+		% the double square well: V = -V_0 inside the wells, V = 0 elsewhere
+		\draw[potential] (-4.4,0) -- (L1) -- ++(0,-\Vo) -| (L2) -- (R1) -- ++(0,-\Vo) -| (R2) -- (4.4,0);
+
+		% depth marker on the V axis
+		\draw[thick] (-0.08,-\Vo) -- (0.08,-\Vo);
+		\node[below right] at (0,-\Vo) {$-V_{0}$};
+
+		% braces marking the widths a, b, a
+		\draw[width brace] ($(L1)+(0.04,0.18)$) -- ($(L2)+(-0.04,0.18)$) node[midway, above=5pt] {$a$};
+		\draw[width brace] ($(L2)+(0.04,0.18)$) -- ($(R1)+(-0.04,0.18)$) node[midway, above=5pt, xshift=7pt] {$b$};
+		\draw[width brace] ($(R1)+(0.04,0.18)$) -- ($(R2)+(-0.04,0.18)$) node[midway, above=5pt] {$a$};
+	\end{tikzpicture}
+
+	% caption, typed by hand so it keeps the book's figure number
+	\smallskip
+	{\small \textbf{Figure 2.21:} The double square well (Problem 2.47).}
+	\end{center}
+\begin{enumerate}[label=(\alph*)]
+	\item Sketch the ground state wave function \( \psi_{1} \) and the first excited state \( \psi_{2} \), (i) for the case \( b = 0 \), (ii) for \( b \approx a \), and (iii) for \( b \gg a \).
+	\item Qualitatively, how do the corresponding energies (\( E_{1} \) and \( E_{2} \) vary, as \( b \) goes from 0 to \( \infty \)? Sketch \( E_{1}\!\left( b \right) \) and \( E_{2}\!\left( b \right) \) on the same graph.
+	\item The double well is a very primitive one-dimensional model for the potential experienced by an electron in a diatomic molecule (the two wells represent the attractive force of the nuclei). If the nuclei are free to move, they will adopt the configuration of minimum energy. In view of your conclusions in (b), does the electron tend to draw the nuclei together, or push them apart? (Of course, there is also the internuclear repulsion to consider, but that's a separate problem.)
+\end{enumerate}}
+
+\begin{enumerate}[label=(\alph*)]
+	\item 
+	\begin{center}
+	\includegraphics[width=0.9\textwidth]{../chap2/chap2ex2.47a.pdf}
+	\end{center}
+	\item 
+\end{enumerate}
+
+
+
 
 \end{document}
