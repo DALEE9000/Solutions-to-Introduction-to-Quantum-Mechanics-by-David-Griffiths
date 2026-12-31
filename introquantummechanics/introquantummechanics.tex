@@ -2674,7 +2674,44 @@ where \( k = \sqrt{2mE} / \hbar \). Then
 \[
 	\psi \!\left( x \right) = Ae^{ikx} + Be^{-ikx} 
 \]
-
+By the periodicity condition
+\[
+	\psi \!\left( x \right) = Ae^{ikx} + Be^{-ikx} = Ae^{ik \!\left( x + L \right)} + Be^{-ik \!\left( x + L \right)} = \psi \!\left( x + L \right)
+\]
+Solving the eigenvalue problem, derive
+\[
+	Ae^{ikx}\!\left( 1 - e^{ikL} \right) + Be^{-ikx}\!\left( 1 - e^{-ikL} \right) = 0
+\]
+Crucially, \( e^{ikx} \) and \( e^{-ikx} \) are \textbf{linearly independent} solutions. Call \( \psi^{+}_{n} \equiv Ae^{ikx} \) and \( \psi^{-}_{n} \equiv Be^{-ikx} \). We can think of these wave functions as basis vectors spanning two-dimensional space. Assuming \( A \neq 0 \) for \( \psi^{+} \) and \( B \neq 0 \) for \( \psi^{-} \), we must find \( k \) such that \( 1 - e^{ikL} = 1 - e^{-ikL} = 0 \). We can see that
+\[
+	k = \frac{2 \pi n}{L}, \quad n \in \mathbb{Z}^{+} \cup \!\left\{ 0 \right\}
+\]
+which give us energies
+\[
+	E_{n} = \frac{2 \hbar^{2}\pi^{2}n^{2}}{mL^{2}}, \quad n \in \mathbb{Z}^{+} \cup \!\left\{ 0 \right\}
+\]
+We can trivially normalize each solution to compute
+\begin{align*}
+	\int^{L}_{0} \abs{\psi^{+}}^{2} \, dx & = \int^{L}_{0} \!\left( A^{*}e^{-ikx} \right)\!\left( Ae^{ikx} \right) \, dx = \int^{L}_{0} \abs{A}^{2} \, dx = 1 \quad \implies \quad A = \frac{1}{\sqrt{L}} \\
+	\int^{L}_{0} \abs{\psi^{-}}^{2} \, dx & = \int^{L}_{0} \!\left( B^{*}e^{ikx} \right)\!\left( Be^{-ikx} \right) \, dx = \int^{L}_{0} \abs{B}^{2} \, dx = 1 \quad \implies \quad B = \frac{1}{\sqrt{L}}
+\end{align*}
+Leaving us with independent solutions
+\[
+	\psi^{+}_{n}\!\left( x \right) = \frac{1}{\sqrt{L}}e^{i \!\left( 2 \pi n / L \right) x}, \quad \psi^{-}_{n}\!\left( x \right) = \frac{1}{\sqrt{L}}e^{-i \!\left( 2 \pi n / L \right) x}
+\]
+Clearly, we have derived the same energies \( E_{n} \) for two independent solutions, in one spatial dimension no less--do not be fooled by thinking that the ring is a two-dimensional creature here; rather, we think of the periodicity condition as being applied to a one-dimensional line. How can this be consistent with the theorem in Problem 2.45? Recall that in our proof, we relied on the behavior of the wave functions at the extremes
+\[
+	\psi_{1}, \psi_{2} \rightarrow 0 \text{ as } x \rightarrow \pm \infty
+\]
+But in this case, there is no notion of infinity thanks to the periodicity condition. If we try to recompute our Wronskian
+\[
+	c = \psi^{-}_{n}\psi'^{+}_{n} - \psi^{+}_{n}\psi'^{-}_{n} = 2ikAB = \frac{4 \pi in}{L^{2}}
+\]
+which is not zero for \( n \neq 0 \). In the case where \( n = 0 \), we have
+\[
+	 \psi^{+}_{0} = \psi^{-}_{0} = \frac{1}{\sqrt{L}}
+\]
+meaning that the ground state is non-degenerate (the two independent solutions collapse into the same solution), while higher energy states are doubly degenerate.
 
 
 \end{document}
